@@ -549,63 +549,71 @@
         setTimeout(() => { if (particles.length && !animationFrame) draw(); }, 1100);
       }
 
-      // Shared community counter. The third-party service stores the total globally.
-      // CounterAPI V1 was retired in August 2026. V2 requires a registered workspace.
-      // Set this to the public CounterAPI V2 workspace once provisioned.
-      const ritualWorkspace = ""; 
-      const ritualEndpoint = ritualWorkspace ? "https://api.counterapi.dev/v2/" + encodeURIComponent(ritualWorkspace) + "/termina-prayers" : "";
-      const ritualStorageKey = "termina-empty-scroll-prayer-sent";
+      // Shared community counter powered by the Terminus Cloudflare Worker.
+      const ritualEndpoint = "https://termina-licznik.hatashiuwu.workers.dev";
+
+      function formatRitualCount(value) {
+        $("ritualCount").textContent = new Intl.NumberFormat(
+          ({pl:"pl-PL",en:"en-GB",de:"de-DE"})[currentLanguage]
+        ).format(value);
+      }
+
       async function loadRitualCount() {
-        if (!ritualEndpoint) { $("ritualCount").textContent = "—"; return; }
         try {
-          if (!ritualEndpoint) throw new Error("CounterAPI workspace is not configured");
-          const response = await fetch(ritualEndpoint + "/up", { cache:"no-store" });
+          const response = await fetch(ritualEndpoint + "/count", { cache:"no-store" });
           if (!response.ok) throw new Error("Counter unavailable");
           const data = await response.json();
-          if (typeof data.value !== "number") throw new Error("Invalid counter response");
-          $("ritualCount").textContent = new Intl.NumberFormat(({pl:"pl-PL",en:"en-GB",de:"de-DE"})[currentLanguage]).format(data.value);
+          if (!Number.isSafeInteger(data.count) || data.count < 0) {
+            throw new Error("Invalid counter response");
+          }
+          formatRitualCount(data.count);
         } catch {
           $("ritualCount").textContent = "—";
         }
       }
+
       $("ritualForm").addEventListener("submit", async event => {
         event.preventDefault();
         const feedback = $("ritualFeedback");
         const input = $("prayerInput");
         const button = $("prayerSubmit");
         feedback.className = "ritual-feedback";
+
         if (input.value !== "O LORD GIVE UPDATE") {
           feedback.textContent = translations[currentLanguage].ritualWrong;
           feedback.classList.add("fail");
           return;
         }
-        try {
-          if (localStorage.getItem(ritualStorageKey) === "1") {
-            feedback.textContent = translations[currentLanguage].ritualAlready;
-            feedback.classList.add("fail");
-            return;
-          }
-        } catch {}
+
         button.disabled = true;
         try {
-          const response = await fetch(ritualEndpoint, { cache:"no-store" });
-          if (!response.ok) throw new Error("Counter request failed");
+          const response = await fetch(ritualEndpoint + "/pray", {
+            method:"POST",
+            headers:{ "Content-Type":"application/json" },
+            body:JSON.stringify({ phrase:input.value }),
+            cache:"no-store"
+          });
           const data = await response.json();
-          if (typeof data.value !== "number") throw new Error("Invalid counter response");
-          try { localStorage.setItem(ritualStorageKey, "1"); } catch {}
+          if (!response.ok || data.success !== true ||
+              !Number.isSafeInteger(data.count) || data.count < 1) {
+            throw new Error(data.error || "Prayer request failed");
+          }
+
           input.value = "";
           feedback.textContent = translations[currentLanguage].ritualSent;
           feedback.classList.add("success");
-          $("ritualCount").textContent = new Intl.NumberFormat(({pl:"pl-PL",en:"en-GB",de:"de-DE"})[currentLanguage]).format(data.value);
+          formatRitualCount(data.count);
         } catch {
           feedback.textContent = translations[currentLanguage].ritualError;
           feedback.classList.add("fail");
+          loadRitualCount();
         } finally {
           button.disabled = false;
         }
       });
+
       loadRitualCount();
-      setInterval(loadRitualCount, 60000);
+      setInterval(loadRitualCount, 30000);
 
       refresh();
       setInterval(refresh, 5 * 60 * 1000);
