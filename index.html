@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#090b0a">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <meta name="description" content="Niezależny tracker ostatniego publicznego buildu Fear & Hunger 2: Termina na Steamie.">
-  <title>TERMINA / PUBLIC BUILD WATCH</title>
+  <title>TERMINA TRACKER</title>
   <style>
     :root {
       color-scheme: dark;
@@ -222,6 +222,26 @@
     .ritual-mark { position:absolute; right:24px; top:18px; color:#c5a27c18; font-size:64px; line-height:1; pointer-events:none; }
     @media(max-width:560px) { .header-tools { gap:7px; } .language-label { display:none; } .language-wrap { padding-left:9px; } .ritual-count { align-items:flex-start; flex-direction:column; } .ritual-count-note { text-align:left; } }
 
+  
+    /* TERMINA TRACKER masthead */
+    .masthead {
+      position:relative; margin:2px 0 24px; padding:18px 0 20px;
+      text-align:center; color:#e8ddcc;
+      font-family:Georgia, "Times New Roman", serif;
+      font-size:clamp(42px,9.5vw,104px); font-weight:900;
+      line-height:.9; letter-spacing:.075em; text-transform:uppercase;
+      text-shadow:0 4px 8px #000, 0 0 42px #c5a27c38;
+    }
+    .masthead::after {
+      content:""; display:block; width:min(340px,52%); height:1px;
+      margin:20px auto 0;
+      background:linear-gradient(90deg,transparent,#c5a27c99,transparent);
+    }
+    @media(max-width:560px) {
+      .masthead { margin:0 0 18px; padding:14px 0 16px; letter-spacing:.045em; }
+      .masthead::after { margin-top:15px; }
+    }
+
   </style>
 </head>
 <body>
@@ -269,8 +289,9 @@
   <canvas id="fireworks" aria-hidden="true"></canvas>
   <audio id="backgroundMusic" src="./Termina.mp3" preload="auto" autoplay loop></audio>
   <main class="shell">
+    <div class="masthead" aria-label="Termina Tracker">TERMINA TRACKER</div>
     <header>
-      <div class="brand"><span class="sigil" aria-hidden="true"></span><span>TERMINA<br>PUBLIC BUILD WATCH</span></div>
+      <div class="brand"><span class="sigil" aria-hidden="true"></span><span>TERMINA<br>TRACKER</span></div>
       <div class="header-tools"><div class="top-note" data-i18n="topNote">STEAM BRANCH MONITOR</div><div class="language-wrap"><label class="language-label" for="languageSelect" data-i18n="language">Język</label><select id="languageSelect" aria-label="Language"><option value="pl">🇵🇱 Polski</option><option value="en">🇬🇧 English</option><option value="de">🇩🇪 Deutsch</option></select></div></div>
     </header>
 
