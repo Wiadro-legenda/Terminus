@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0a">
+  <meta name="description" content="Niezależny tracker ostatniego publicznego buildu Fear & Hunger 2: Termina na Steamie.">
+  <title>TERMINA / PUBLIC BUILD WATCH</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090b0a; --panel: rgba(20,25,21,.72); --line: rgba(164,190,166,.14);
+      --text: #e8eee8; --muted: #89958b; --moon: #8fb596; --blood: #c95d4a;
+      --gold: #d7b66c; --radius: 18px; --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--bg); scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text); font-family: var(--sans);
+      background:
+        radial-gradient(ellipse at 50% 8%, rgba(143,181,150,.13), transparent 34rem),
+        radial-gradient(ellipse at 90% 60%, rgba(201,93,74,.055), transparent 28rem),
+        #090b0a;
+      overflow-x: hidden;
+    }
+    body::before { content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+      background:radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,.72) 100%); }
+    #fireworks { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:5; }
+    .shell { position:relative; z-index:1; width:min(1080px, calc(100% - 40px)); margin:auto; padding:30px 0 64px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:4px 0 30px; }
+    .brand { display:flex; align-items:center; gap:12px; letter-spacing:.16em; font-size:11px; font-weight:800; }
+    .sigil { width:32px; height:32px; border:1px solid rgba(143,181,150,.45); border-radius:50%; display:grid; place-items:center; color:var(--moon); box-shadow:0 0 24px #8fb59622; }
+    .sigil::before { content:""; width:13px; height:13px; border-radius:50%; background:var(--moon); box-shadow:0 0 16px #8fb596; }
+    .top-note { color:var(--muted); font:10px var(--mono); letter-spacing:.12em; text-transform:uppercase; }
+    .statusbar { display:flex; align-items:center; gap:11px; padding:13px 16px; border:1px solid var(--line); border-radius:12px; background:rgba(16,21,17,.62); color:#b9c7ba; font-size:12px; letter-spacing:.035em; }
+    .dot { width:8px; height:8px; flex:none; border-radius:50%; background:var(--moon); box-shadow:0 0 12px var(--moon); animation:pulse 2s infinite; }
+    .statusbar.new { border-color:#c95d4a66; color:#f0b0a4; }
+    .statusbar.new .dot { background:var(--blood); box-shadow:0 0 14px var(--blood); }
+    @keyframes pulse { 50% { opacity:.35; box-shadow:0 0 3px currentColor; } }
+    .hero { text-align:center; padding:76px 0 48px; }
+    .eyebrow { color:var(--moon); font:11px var(--mono); letter-spacing:.28em; text-transform:uppercase; }
+    h1 { margin:18px 0 10px; font-size:clamp(34px,7vw,68px); line-height:.98; letter-spacing:-.065em; font-weight:850; }
+    h1 span { color:var(--moon); text-shadow:0 0 38px #8fb59630; }
+    .subtitle { color:var(--muted); font-size:13px; line-height:1.7; }
+    .timer { display:flex; justify-content:center; align-items:flex-start; gap:clamp(8px,3vw,30px); margin:44px auto 28px; }
+    .unit { min-width:65px; }
+    .number { display:block; font:clamp(31px,6.8vw,64px)/1 var(--mono); letter-spacing:-.08em; color:#edf3ed; font-variant-numeric:tabular-nums; }
+    .unit-label { display:block; margin-top:10px; color:var(--muted); font:9px var(--mono); letter-spacing:.16em; text-transform:uppercase; }
+    .colon { color:#536458; font:clamp(25px,5vw,46px)/1 var(--mono); padding-top:2px; }
+    .patch-banner { display:none; max-width:650px; margin:0 auto 24px; padding:20px; border:1px solid #c95d4a88; border-radius:14px; background:linear-gradient(110deg,#5b211c55,#211916aa); box-shadow:0 0 50px #c95d4a12; }
+    .patch-banner.show { display:block; }
+    .patch-banner strong { display:block; color:#f0a99b; letter-spacing:.12em; font-size:12px; }
+    .patch-banner p { margin:8px 0 14px; color:#c8aaa4; font-size:12px; }
+    .button { border:1px solid var(--line); border-radius:9px; padding:10px 14px; color:var(--text); background:rgba(143,181,150,.07); font:11px var(--sans); font-weight:700; letter-spacing:.04em; cursor:pointer; transition:.2s ease; }
+    .button:hover { border-color:#8fb59688; background:#8fb59617; transform:translateY(-1px); }
+    .button.primary { border-color:#8fb59655; color:var(--moon); }
+    .button:focus-visible, a:focus-visible { outline:2px solid var(--moon); outline-offset:3px; }
+    .quiet-actions { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+    .section-label { display:flex; align-items:center; gap:14px; margin:28px 0 16px; color:#aab8ac; font:10px var(--mono); letter-spacing:.2em; text-transform:uppercase; }
+    .section-label::after { content:""; height:1px; flex:1; background:linear-gradient(90deg,var(--line),transparent); }
+    .metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .metric { min-height:132px; padding:20px; border:1px solid var(--line); border-radius:var(--radius); background:linear-gradient(145deg,rgba(26,33,27,.78),rgba(13,17,14,.72)); backdrop-filter:blur(14px); }
+    .metric-label { color:var(--muted); font:9px var(--mono); letter-spacing:.15em; text-transform:uppercase; }
+    .metric-value { margin-top:19px; color:#e4ece4; font:clamp(15px,2vw,21px) var(--mono); overflow-wrap:anywhere; }
+    .metric-value.small { font-size:12px; line-height:1.6; }
+    .copyline { display:flex; align-items:center; gap:9px; }
+    .copyline .metric-value { margin:0; }
+    .copy { padding:5px 8px; font-size:9px; }
+    .history { border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:rgba(17,22,18,.62); }
+    .history-row { display:grid; grid-template-columns:1fr 1.1fr 1.5fr; gap:14px; padding:15px 19px; border-bottom:1px solid rgba(164,190,166,.09); align-items:center; font-size:11px; }
+    .history-row:last-child { border-bottom:0; }
+    .history-row.head { color:var(--muted); font:9px var(--mono); letter-spacing:.13em; text-transform:uppercase; background:#ffffff04; }
+    .history-row .build { color:var(--moon); font-family:var(--mono); }
+    .empty { padding:26px 20px; color:var(--muted); font-size:12px; line-height:1.7; text-align:center; }
+    .links { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    .link-card { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:15px; border:1px solid var(--line); border-radius:12px; color:#cbd6cc; text-decoration:none; background:#141a15a8; font-size:11px; transition:.2s; }
+    .link-card:hover { border-color:#8fb59666; color:var(--moon); background:#8fb5960b; }
+    .arrow { color:var(--moon); font-size:16px; }
+    footer { display:flex; justify-content:space-between; gap:15px; margin-top:44px; padding-top:18px; border-top:1px solid var(--line); color:#68746a; font:9px var(--mono); letter-spacing:.08em; }
+    .error { display:none; margin-top:12px; color:#e19a8e; font-size:11px; text-align:center; }
+    .error.show { display:block; }
+    @media (max-width:760px) { .metrics { grid-template-columns:repeat(2,1fr); } .links { grid-template-columns:repeat(2,1fr); } .hero { padding:58px 0 38px; } }
+    @media (max-width:480px) { .shell { width:calc(100% - 28px); padding-top:20px; } header { padding-bottom:22px; } .top-note { display:none; } .timer { gap:6px; margin:34px auto 25px; } .unit { min-width:53px; } .unit-label { font-size:8px; letter-spacing:.08em; } .metric { min-height:116px; padding:15px; } .history-row { grid-template-columns:.8fr 1.3fr; } .history-row > :last-child { grid-column:1 / -1; } .history-row.head > :last-child { display:none; } footer { flex-direction:column; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <main class="shell">
+    <header>
+      <div class="brand"><span class="sigil" aria-hidden="true"></span><span>TERMINA<br>PUBLIC BUILD WATCH</span></div>
+      <div class="top-note">APP 2171440 · STEAM BRANCH MONITOR</div>
+    </header>
+
+    <div class="statusbar" id="statusbar" role="status" aria-live="polite">
+      <span class="dot"></span><span id="statusText">Czuwanie nad gałęzią public</span>
+    </div>
+
+    <section class="hero">
+      <div class="eyebrow">Fear &amp; Hunger 2: Termina</div>
+      <h1>THE WAITING<br><span>NEVER ENDS.</span></h1>
+      <div class="subtitle">Czas, który upłynął od ostatniego publicznego buildu.</div>
+      <div class="timer" aria-label="Czas od ostatniego buildu">
+        <div class="unit"><span class="number" id="days">—</span><span class="unit-label">dni</span></div>
+        <span class="colon">:</span>
+        <div class="unit"><span class="number" id="hours">—</span><span class="unit-label">godziny</span></div>
+        <span class="colon">:</span>
+        <div class="unit"><span class="number" id="minutes">—</span><span class="unit-label">minuty</span></div>
+        <span class="colon">:</span>
+        <div class="unit"><span class="number" id="seconds">—</span><span class="unit-label">sekundy</span></div>
+      </div>
+      <div class="patch-banner" id="patchBanner">
+        <strong>WYSZEDŁ NOWY PUBLICZNY PATCH!</strong>
+        <p>Gałąź public otrzymała nowy build. Niech księżyc będzie łaskawy.</p>
+        <button class="button primary" id="replayFireworks">Odpal fajerwerki ponownie</button>
+      </div>
+      <div class="quiet-actions">
+        <button class="button" id="testFireworks">✳ Testuj fajerwerki</button>
+        <button class="button" id="refresh">↻ Odśwież status</button>
+      </div>
+      <div class="error" id="error" role="alert"></div>
+    </section>
+
+    <div class="section-label">Stan gałęzi public</div>
+    <section class="metrics" aria-label="Dane buildu">
+      <article class="metric">
+        <div class="metric-label">Aktualny build ID</div>
+        <div class="metric-value copyline"><span class="metric-value" id="buildid">Oczekiwanie</span><button class="button copy" id="copyBuild" title="Kopiuj build ID">KOPIUJ</button></div>
+      </article>
+      <article class="metric">
+        <div class="metric-label">Poprzedni build ID</div>
+        <div class="metric-value" id="previous">—</div>
+      </article>
+      <article class="metric">
+        <div class="metric-label">Wydanie buildu · Warszawa</div>
+        <div class="metric-value small" id="released">Brak danych</div>
+      </article>
+      <article class="metric">
+        <div class="metric-label">Ostatnie sprawdzenie</div>
+        <div class="metric-value small" id="checked">Oczekiwanie</div>
+      </article>
+    </section>
+
+    <div class="section-label">Historia wykrytych buildów</div>
+    <section class="history" id="history" aria-live="polite">
+      <div class="empty">Historia jest pusta. Tracker zapisze tutaj build po pierwszym poprawnym odczycie gałęzi public.</div>
+    </section>
+
+    <div class="section-label">Przejdź dalej</div>
+    <nav class="links" aria-label="Linki do Fear and Hunger 2 Termina">
+      <a class="link-card" href="https://store.steampowered.com/app/2171440/Fear_Hunger_2_Termina/" target="_blank" rel="noopener noreferrer">Sklep Steam <span class="arrow">↗</span></a>
+      <a class="link-card" href="https://steamcommunity.com/app/2171440" target="_blank" rel="noopener noreferrer">Społeczność i aktualizacje <span class="arrow">↗</span></a>
+      <a class="link-card" href="https://steamdb.info/app/2171440/depots/" target="_blank" rel="noopener noreferrer">Gałęzie na SteamDB <span class="arrow">↗</span></a>
+      <a class="link-card" href="https://mirohaver.itch.io/fear-hunger-termina" target="_blank" rel="noopener noreferrer">Twórca · itch.io <span class="arrow">↗</span></a>
+    </nav>
+
+    <footer><span>NIEOFICJALNY TRACKER SPOŁECZNOŚCIOWY</span><span>ODCZYT CO 5 MIN · EUROPE/WARSAW</span></footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+      const $ = id => document.getElementById(id);
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const dateFormat = new Intl.DateTimeFormat("pl-PL", {
+        timeZone: "Europe/Warsaw", year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+      let buildTimestamp = null;
+      let fireworksRunning = false;
+      let particles = [];
+      let animationFrame = null;
+
+      function formatDate(value) {
+        if (value === null || value === undefined || value === "") return "Brak danych";
+        const date = typeof value === "number" ? new Date(value * 1000) : new Date(value);
+        return Number.isNaN(date.getTime()) ? "Brak danych" : dateFormat.format(date);
+      }
+
+      function renderHistory(items) {
+        const target = $("history");
+        target.replaceChildren();
+        if (!Array.isArray(items) || items.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty";
+          empty.textContent = "Historia jest pusta. Tracker zapisze tutaj build po pierwszym poprawnym odczycie gałęzi public.";
+          target.append(empty);
+          return;
+        }
+        const head = document.createElement("div");
+        head.className = "history-row head";
+        ["Build ID", "Wykryto", "Czas wydania"].forEach(label => {
+          const cell = document.createElement("span"); cell.textContent = label; head.append(cell);
+        });
+        target.append(head);
+        items.slice(0, 10).forEach(item => {
+          const row = document.createElement("div"); row.className = "history-row";
+          const build = document.createElement("span"); build.className = "build"; build.textContent = item.buildid ?? "—";
+          const detected = document.createElement("span"); detected.textContent = formatDate(item.detected_at);
+          const released = document.createElement("span"); released.textContent = formatDate(item.timeupdated);
+          row.append(build, detected, released); target.append(row);
+        });
+        if (items.length === 1) {
+          const note = document.createElement("div"); note.className = "empty";
+          note.textContent = "To pierwszy zapis w historii. Kolejne wykryte publiczne buildy pojawią się powyżej.";
+          target.append(note);
+        }
+      }
+
+      function render(data) {
+        $("buildid").textContent = data.buildid ?? "Brak danych";
+        $("previous").textContent = data.previous_buildid ?? "—";
+        $("released").textContent = formatDate(data.timeupdated);
+        $("checked").textContent = formatDate(data.last_checked);
+        buildTimestamp = Number.isFinite(Number(data.timeupdated)) && data.timeupdated !== null
+          ? Number(data.timeupdated) * 1000 : null;
+        $("patchBanner").classList.toggle("show", data.is_new === true);
+        $("statusbar").classList.toggle("new", data.is_new === true);
+        $("statusText").textContent = data.is_new === true
+          ? "Nowy publiczny patch dostępny!" : "Czuwanie nad gałęzią public";
+        renderHistory(data.history);
+        updateTimer();
+        if (data.is_new === true && !window.sessionStorage.getItem("termina-patch-celebrated")) {
+          launchFireworks();
+          window.sessionStorage.setItem("termina-patch-celebrated", "1");
+        }
+      }
+
+      function updateTimer() {
+        if (!buildTimestamp || !Number.isFinite(buildTimestamp)) {
+          ["days", "hours", "minutes", "seconds"].forEach(id => $(id).textContent = "—");
+          return;
+        }
+        let total = Math.max(0, Math.floor((Date.now() - buildTimestamp) / 1000));
+        const days = Math.floor(total / 86400); total %= 86400;
+        const hours = Math.floor(total / 3600); total %= 3600;
+        const minutes = Math.floor(total / 60); const seconds = total % 60;
+        $("days").textContent = String(days).padStart(2, "0");
+        $("hours").textContent = String(hours).padStart(2, "0");
+        $("minutes").textContent = String(minutes).padStart(2, "0");
+        $("seconds").textContent = String(seconds).padStart(2, "0");
+      }
+
+      async function refresh() {
+        const button = $("refresh");
+        button.disabled = true; button.textContent = "Sprawdzam…";
+        $("error").classList.remove("show");
+        try {
+          const response = await fetch(`./status.json?t=${Date.now()}`, { cache: "no-store" });
+          if (!response.ok) throw new Error(`Nie udało się pobrać status.json (HTTP ${response.status}).`);
+          const data = await response.json();
+          if (!data || !Array.isArray(data.history)) throw new Error("Plik status.json ma nieprawidłową strukturę.");
+          render(data);
+        } catch (error) {
+          $("error").textContent = error.message || "Nie udało się pobrać statusu.";
+          $("error").classList.add("show");
+        } finally {
+          button.disabled = false; button.textContent = "↻ Odśwież status";
+        }
+      }
+
+      $("refresh").addEventListener("click", refresh);
+      $("copyBuild").addEventListener("click", async () => {
+        const value = $("buildid").textContent;
+        if (!value || value === "Brak danych" || value === "Oczekiwanie") return;
+        try {
+          await navigator.clipboard.writeText(value);
+          $("copyBuild").textContent = "SKOPIOWANO";
+          setTimeout(() => $("copyBuild").textContent = "KOPIUJ", 1500);
+        } catch {
+          $("copyBuild").textContent = "BŁĄD";
+          setTimeout(() => $("copyBuild").textContent = "KOPIUJ", 1500);
+        }
+      });
+
+      // Canvas fireworks: lightweight particles, no external dependencies.
+      const canvas = $("fireworks"), ctx = canvas.getContext("2d");
+      function resizeCanvas() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(innerWidth * ratio);
+        canvas.height = Math.floor(innerHeight * ratio);
+        canvas.style.width = innerWidth + "px"; canvas.style.height = innerHeight + "px";
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      }
+      window.addEventListener("resize", resizeCanvas); resizeCanvas();
+
+      function burst(x, y) {
+        const colors = ["#8fb596", "#d7b66c", "#c95d4a", "#d9e8d8"];
+        const count = reducedMotion ? 12 : 62;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.2 + Math.random() * (reducedMotion ? 2 : 5);
+          particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+            life: 45 + Math.random() * 35, max: 80, color: colors[Math.floor(Math.random() * colors.length)],
+            size: 1 + Math.random() * 2.2 });
+        }
+      }
+      function draw() {
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        particles = particles.filter(p => p.life > 0);
+        for (const p of particles) {
+          p.x += p.vx; p.y += p.vy; p.vy += .035; p.vx *= .992; p.life--;
+          ctx.globalAlpha = Math.max(0, p.life / p.max);
+          ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (particles.length) animationFrame = requestAnimationFrame(draw);
+        else { fireworksRunning = false; animationFrame = null; }
+      }
+      function launchFireworks() {
+        if (reducedMotion) return;
+        if (animationFrame) cancelAnimationFrame(animationFrame);
+        particles = []; fireworksRunning = true;
+        const centers = [0.2, 0.5, 0.8];
+        centers.forEach((point, index) => setTimeout(() => {
+          burst(innerWidth * point, innerHeight * (.25 + Math.random() * .28));
+          if (!animationFrame) draw();
+        }, index * 350));
+        setTimeout(() => { if (particles.length && !animationFrame) draw(); }, 1100);
+      }
+      $("testFireworks").addEventListener("click", launchFireworks);
+      $("replayFireworks").addEventListener("click", launchFireworks);
+
+      refresh();
+      setInterval(refresh, 5 * 60 * 1000);
+      setInterval(updateTimer, 1000);
+    })();
+  </script>
+</body>
+</html>
