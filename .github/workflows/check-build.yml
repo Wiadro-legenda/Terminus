@@ -36,7 +36,7 @@ jobs:
           mkdir -p reports
           touch reports/checks.jsonl
 
-          git add status.json reports/checks.jsonl
+          git add status.json reports/checks.jsonl reports/README.md
           if git diff --cached --quiet; then
             echo "Brak zmian w status.json i raportach."
             exit 0
