@@ -35,7 +35,7 @@ async function appendReport(report) {
 
 async function writeHumanReport() {
   const raw = await readFile(REPORT_PATH, "utf8");
-  const reports = raw.split("\\n").filter(Boolean).map(line => JSON.parse(line)).reverse();
+  const reports = raw.split("\n").filter(Boolean).map(line => JSON.parse(line)).reverse();
   const recent = reports.slice(0, 100);
   const latest = recent[0];
 
@@ -50,7 +50,7 @@ async function writeHumanReport() {
           timeStyle: "medium"
         }).format(date);
   };
-  const cell = value => String(value ?? "Brak danych").replaceAll("|", "\\|").replaceAll("\\n", " ");
+  const cell = value => String(value ?? "Brak danych").replaceAll("|", "\\|").replaceAll("\n", " ");
 
   const lines = [
     "# Raport sprawdzania Fear & Hunger 2: Termina",
@@ -83,7 +83,7 @@ async function writeHumanReport() {
     lines.push("", `Pokazano ${recent.length} ostatnich kontroli. Pełne surowe archiwum: [checks.jsonl](./checks.jsonl).`);
   }
 
-  await writeFile(HUMAN_REPORT_PATH, lines.join("\\n") + "\\n", "utf8");
+  await writeFile(HUMAN_REPORT_PATH, lines.join("\n") + "\n", "utf8");
 }
 
 try {
