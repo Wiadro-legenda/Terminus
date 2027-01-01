@@ -181,7 +181,16 @@
       footer { flex-direction:column; text-align:center; }
     }
 
-  </style>
+
+    .header-tools { display:flex; align-items:center; gap:10px; }
+    .language-label { color:#b5a28d; font:9px var(--mono); letter-spacing:.12em; text-transform:uppercase; }
+    #languageSelect { appearance:none; border:1px solid #c1a68b44; border-radius:8px; padding:8px 26px 8px 10px; color:#e9dfd0; background:#17120f; font:10px var(--mono); cursor:pointer; }
+    #languageSelect:focus-visible { outline:2px solid #c5b69a; outline-offset:3px; }
+    .source-note { margin:28px 0 0; text-align:center; color:#938374; font-size:10px; }
+    .source-note a { color:#c2aa8d; text-decoration:none; border-bottom:1px solid #c2aa8d55; }
+    .source-note a:hover { color:#eee0cf; }
+    @media (max-width:560px) { .header-tools { gap:7px; } .header-tools .top-note { display:none; } .language-label { font-size:8px; } }
+\n  </style>
 </head>
 <body>
   <div class="stars" aria-hidden="true"></div>
@@ -230,62 +239,37 @@
   <main class="shell">
     <header>
       <div class="brand"><span class="sigil" aria-hidden="true"></span><span>TERMINA<br>PUBLIC BUILD WATCH</span></div>
-      <div class="top-note">APP 2171440 · STEAM BRANCH MONITOR</div>
+      <div class="header-tools"><div class="top-note" data-i18n="topNote">STEAM BRANCH MONITOR</div><label class="language-label" for="languageSelect" data-i18n="language">Język</label><select id="languageSelect" aria-label="Language"><option value="pl">PL</option><option value="en">EN</option><option value="de">DE</option></select></div>
     </header>
 
     <div class="statusbar" id="statusbar" role="status" aria-live="polite">
-      <span class="dot"></span><span id="statusText">Czuwanie nad gałęzią public</span>
+      <span class="dot"></span><span id="statusText" data-i18n="watching">Czuwanie nad gałęzią public</span>
     </div>
 
     <section class="hero">
       <div class="eyebrow">Fear &amp; Hunger 2: Termina</div>
       <h1>THE WAITING<br><span>NEVER ENDS.</span></h1>
-      <div class="subtitle">Czas od ostatniej aktualizacji publicznej gałęzi Steam.</div>
-      <div class="timer" aria-label="Czas od ostatniego buildu">
-        <div class="unit"><span class="number" id="days">—</span><span class="unit-label">dni</span></div>
+      <div class="subtitle" data-i18n="subtitle">Czas od ostatniej aktualizacji publicznej gałęzi Steam.</div>
+      <div class="timer" aria-label="Time since last update">
+        <div class="unit"><span class="number" id="days">—</span><span class="unit-label" data-i18n="days">dni</span></div>
         <span class="colon">:</span>
-        <div class="unit"><span class="number" id="hours">—</span><span class="unit-label">godziny</span></div>
+        <div class="unit"><span class="number" id="hours">—</span><span class="unit-label" data-i18n="hours">godziny</span></div>
         <span class="colon">:</span>
-        <div class="unit"><span class="number" id="minutes">—</span><span class="unit-label">minuty</span></div>
+        <div class="unit"><span class="number" id="minutes">—</span><span class="unit-label" data-i18n="minutes">minuty</span></div>
         <span class="colon">:</span>
-        <div class="unit"><span class="number" id="seconds">—</span><span class="unit-label">sekundy</span></div>
+        <div class="unit"><span class="number" id="seconds">—</span><span class="unit-label" data-i18n="seconds">sekundy</span></div>
       </div>
       <div class="patch-banner" id="patchBanner">
-        <strong>WYKRYTO NOWY PUBLICZNY PATCH</strong>
-        <p>Steam udostępnił nowy build gry. Szczegóły znajdziesz poniżej.</p>
+        <strong data-i18n="patchTitle">WYKRYTO NOWY PUBLICZNY PATCH</strong>
+        <p data-i18n="patchText">Steam udostępnił nowy build gry.</p>
       </div>
-      <div class="auto-note" id="autoNote"><span class="audio-led"></span> Muzyka i dane aktualizują się automatycznie</div>
+      <div class="auto-note" id="autoNote"><span class="audio-led"></span> <span data-i18n="autoNote">Muzyka i dane aktualizują się automatycznie</span></div>
       <div class="error" id="error" role="alert"></div>
     </section>
 
-    <div class="section-label">Stan gałęzi public</div>
-    <section class="metrics" aria-label="Dane buildu">
-      <article class="metric">
-        <div class="metric-label">Aktualny build ID</div>
-        <div class="metric-value" id="buildid">Oczekiwanie</div>
-      </article>
-      <article class="metric">
-        <div class="metric-label">Poprzedni build ID</div>
-        <div class="metric-value" id="previous">—</div>
-      </article>
-      <article class="metric">
-        <div class="metric-label">Wydanie buildu · Warszawa</div>
-        <div class="metric-value small" id="released">Brak danych</div>
-      </article>
-      <article class="metric">
-        <div class="metric-label">Ostatnie sprawdzenie</div>
-        <div class="metric-value small" id="checked">Oczekiwanie</div>
-      </article>
-    </section>
+    <div class="source-note"><span data-i18n="sourceIntro">Dane publicznej gałęzi Steam</span> · <a href="https://steamdb.info/app/2171440/depots/" target="_blank" rel="noopener noreferrer" data-i18n="sourceSteamdb">Źródło danych: SteamDB</a> · <a href="https://store.steampowered.com/app/2171440/Fear_Hunger_2_Termina/" target="_blank" rel="noopener noreferrer" data-i18n="sourceGame">Strona gry na Steam</a></div>
 
-    <div class="section-label">Historia wykrytych buildów</div>
-    <section class="history" id="history" aria-live="polite">
-      <div class="empty">Pierwszy odczyt ustawi punkt odniesienia. Nowy patch zostanie zgłoszony dopiero po wykryciu zmiany build ID.</div>
-    </section>
-
-    <div class="source-note">Dane publicznej gałęzi Steam · <a href="https://steamdb.info/app/2171440/depots/" target="_blank" rel="noopener noreferrer">Źródło danych: SteamDB</a> · <a href="https://store.steampowered.com/app/2171440/Fear_Hunger_2_Termina/" target="_blank" rel="noopener noreferrer">Strona gry na Steam</a></div>
-
-    <footer><span>NIEOFICJALNY TRACKER SPOŁECZNOŚCIOWY</span><span>SPRAWDZANIE CO 15 MIN · CZAS WARSZAWSKI</span></footer>
+    <footer><span data-i18n="footerLeft">NIEOFICJALNY TRACKER SPOŁECZNOŚCIOWY</span><span data-i18n="footerRight">SPRAWDZANIE CO 15 MIN · CZAS WARSZAWSKI</span></footer>
   </main>
 
   <script>
@@ -293,7 +277,7 @@
       "use strict";
       const $ = id => document.getElementById(id);
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const dateFormat = new Intl.DateTimeFormat("pl-PL", {
+      let dateFormat = new Intl.DateTimeFormat("pl-PL", {
         timeZone: "Europe/Warsaw", year: "numeric", month: "2-digit", day: "2-digit",
         hour: "2-digit", minute: "2-digit", second: "2-digit"
       });
@@ -338,20 +322,71 @@
         }
       }
 
+      let currentLanguage = "pl";
+      let latestPatch = false;
+      const translations = {
+        pl: {
+          topNote:"MONITOR GAŁĘZI STEAM", language:"Język", watching:"Monitorowanie publicznej gałęzi Steam",
+          subtitle:"Czas, który upłynął od ostatniej aktualizacji publicznej wersji gry.",
+          days:"dni", hours:"godz.", minutes:"min", seconds:"sek.",
+          patchTitle:"WYKRYTO NOWĄ AKTUALIZACJĘ", patchText:"Nowa wersja Fear & Hunger 2: Termina jest już dostępna.",
+          autoNote:"Muzyka i dane aktualizują się automatycznie", sourceIntro:"Przydatne odnośniki",
+          sourceSteamdb:"Dane na SteamDB", sourceGame:"Fear & Hunger 2: Termina na Steam",
+          footerLeft:"NIEOFICJALNY TRACKER SPOŁECZNOŚCIOWY", footerRight:"SPRAWDZANIE CO 15 MIN · CZAS WARSZAWSKI",
+          newStatus:"Wykryto nową aktualizację publiczną!", error:"Nie udało się pobrać aktualnego statusu. Spróbuj ponownie później."
+        },
+        en: {
+          topNote:"STEAM BRANCH MONITOR", language:"Language", watching:"Monitoring the public Steam branch",
+          subtitle:"Time elapsed since the latest update to the public game version.",
+          days:"days", hours:"hrs", minutes:"min", seconds:"sec",
+          patchTitle:"NEW UPDATE DETECTED", patchText:"A new version of Fear & Hunger 2: Termina is now available.",
+          autoNote:"Music and data update automatically", sourceIntro:"Useful links",
+          sourceSteamdb:"SteamDB data", sourceGame:"Fear & Hunger 2: Termina on Steam",
+          footerLeft:"UNOFFICIAL COMMUNITY TRACKER", footerRight:"CHECKED EVERY 15 MIN · WARSAW TIME",
+          newStatus:"A new public update has been detected!", error:"Could not load the latest status. Please try again later."
+        },
+        de: {
+          topNote:"STEAM-ZWEIG-MONITOR", language:"Sprache", watching:"Öffentlicher Steam-Zweig wird überwacht",
+          subtitle:"Vergangene Zeit seit dem letzten Update der öffentlichen Spielversion.",
+          days:"Tage", hours:"Std.", minutes:"Min.", seconds:"Sek.",
+          patchTitle:"NEUES UPDATE ERKANNT", patchText:"Eine neue Version von Fear & Hunger 2: Termina ist jetzt verfügbar.",
+          autoNote:"Musik und Daten werden automatisch aktualisiert", sourceIntro:"Nützliche Links",
+          sourceSteamdb:"Daten auf SteamDB", sourceGame:"Fear & Hunger 2: Termina auf Steam",
+          footerLeft:"INOFFIZIELLER COMMUNITY-TRACKER", footerRight:"PRÜFUNG ALLE 15 MIN · WARSCHAUER ZEIT",
+          newStatus:"Ein neues öffentliches Update wurde erkannt!", error:"Der aktuelle Status konnte nicht geladen werden. Bitte später erneut versuchen."
+        }
+      };
+      function applyLanguage(language) {
+        currentLanguage = translations[language] ? language : "pl";
+        dateFormat = new Intl.DateTimeFormat(({pl:"pl-PL",en:"en-GB",de:"de-DE"})[currentLanguage], {
+          timeZone:"Europe/Warsaw", year:"numeric", month:"2-digit", day:"2-digit",
+          hour:"2-digit", minute:"2-digit", second:"2-digit"
+        });
+        document.documentElement.lang = currentLanguage;
+        $("languageSelect").value = currentLanguage;
+        document.querySelectorAll("[data-i18n]").forEach(node => {
+          const key = node.dataset.i18n;
+          if (translations[currentLanguage][key]) node.textContent = translations[currentLanguage][key];
+        });
+        $("statusText").textContent = latestPatch ? translations[currentLanguage].newStatus : translations[currentLanguage].watching;
+        updateTimer();
+      }
+      $("languageSelect").addEventListener("change", event => {
+        try { localStorage.setItem("termina-language", event.target.value); } catch {}
+        applyLanguage(event.target.value);
+      });
+      try { applyLanguage(localStorage.getItem("termina-language") || "pl"); } catch { applyLanguage("pl"); }
+
       function render(data) {
-        $("buildid").textContent = data.buildid ?? "Brak danych";
-        $("previous").textContent = data.previous_buildid ?? "—";
-        $("released").textContent = formatDate(data.timeupdated);
-        $("checked").textContent = formatDate(data.last_checked);
         buildTimestamp = Number.isFinite(Number(data.timeupdated)) && data.timeupdated !== null
           ? Number(data.timeupdated) * 1000 : null;
-        $("patchBanner").classList.toggle("show", data.is_new === true);
-        $("statusbar").classList.toggle("new", data.is_new === true);
-        $("statusText").textContent = data.is_new === true
-          ? "Nowy publiczny patch dostępny!" : "Czuwanie nad gałęzią public";
-        renderHistory(data.history);
+        latestPatch = data.is_new === true;
+        $("patchBanner").classList.toggle("show", latestPatch);
+        $("statusbar").classList.toggle("new", latestPatch);
+        $("error").textContent = "";
+        applyLanguage(currentLanguage);
         updateTimer();
-        if (data.is_new === true && !window.sessionStorage.getItem("termina-patch-celebrated")) {
+        if (latestPatch && !window.sessionStorage.getItem("termina-patch-celebrated")) {
           launchFireworks();
           window.sessionStorage.setItem("termina-patch-celebrated", "1");
         }
@@ -378,10 +413,10 @@
           const response = await fetch(`./status.json?t=${Date.now()}`, { cache: "no-store" });
           if (!response.ok) throw new Error(`Nie udało się pobrać status.json (HTTP ${response.status}).`);
           const data = await response.json();
-          if (!data || !Array.isArray(data.history)) throw new Error("Plik status.json ma nieprawidłową strukturę.");
+          if (!data || data.timeupdated === undefined) throw new Error("Invalid status data.");
           render(data);
         } catch (error) {
-          $("error").textContent = error.message || "Nie udało się pobrać statusu.";
+          $("error").textContent = translations[currentLanguage].error;
           $("error").classList.add("show");
         }
       }
