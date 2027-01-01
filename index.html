@@ -492,7 +492,6 @@
           const key = node.dataset.i18n;
           if (translations[currentLanguage][key]) node.textContent = translations[currentLanguage][key];
         });
-        $("statusText").textContent = latestPatch ? translations[currentLanguage].newStatus : translations[currentLanguage].watching;
         $("prayerInput").placeholder = translations[currentLanguage].ritualPlaceholder;
         updateTimer();
       }
@@ -510,7 +509,6 @@
           ? Number(data.timeupdated) * 1000 : null;
         latestPatch = data.is_new === true;
         $("patchBanner").classList.toggle("show", latestPatch);
-        $("statusbar").classList.toggle("new", latestPatch);
         $("error").textContent = "";
         applyLanguage(currentLanguage);
         updateTimer();
