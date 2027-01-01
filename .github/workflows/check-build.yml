@@ -1,6 +1,8 @@
 name: Check Fear & Hunger 2 public build
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: "*/15 * * * *"
