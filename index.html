@@ -248,7 +248,7 @@
 
     <section class="hero">
       <div class="eyebrow">Fear &amp; Hunger 2: Termina</div>
-      <h1>THE WAITING<br><span>NEVER ENDS.</span></h1>
+      <h1><span class="headline-top" data-i18n="headlineTop">THE WAITING</span><br><span data-i18n="headlineBottom">NEVER ENDS.</span></h1>
       <div class="subtitle" data-i18n="subtitle">Czas od ostatniej aktualizacji publicznej gałęzi Steam.</div>
       <div class="timer" aria-label="Time since last update">
         <div class="unit"><span class="number" id="days">—</span><span class="unit-label" data-i18n="days">dni</span></div>
@@ -326,7 +326,7 @@
       let latestPatch = false;
       const translations = {
         pl: {
-          topNote:"MONITOR GAŁĘZI STEAM", language:"Język", watching:"Monitorowanie publicznej gałęzi Steam",
+          topNote:"MONITOR GAŁĘZI STEAM", language:"Język", headlineTop:"CZEKANIE", headlineBottom:"NIGDY SIĘ NIE KOŃCZY.", watching:"Monitorowanie publicznej gałęzi Steam",
           subtitle:"Czas, który upłynął od ostatniej aktualizacji publicznej wersji gry.",
           days:"dni", hours:"godz.", minutes:"min", seconds:"sek.",
           patchTitle:"WYKRYTO NOWĄ AKTUALIZACJĘ", patchText:"Nowa wersja Fear & Hunger 2: Termina jest już dostępna.",
@@ -336,7 +336,7 @@
           newStatus:"Wykryto nową aktualizację publiczną!", error:"Nie udało się pobrać aktualnego statusu. Spróbuj ponownie później."
         },
         en: {
-          topNote:"STEAM BRANCH MONITOR", language:"Language", watching:"Monitoring the public Steam branch",
+          topNote:"STEAM BRANCH MONITOR", language:"Language", headlineTop:"THE WAITING", headlineBottom:"NEVER ENDS.", watching:"Monitoring the public Steam branch",
           subtitle:"Time elapsed since the latest update to the public game version.",
           days:"days", hours:"hrs", minutes:"min", seconds:"sec",
           patchTitle:"NEW UPDATE DETECTED", patchText:"A new version of Fear & Hunger 2: Termina is now available.",
@@ -346,7 +346,7 @@
           newStatus:"A new public update has been detected!", error:"Could not load the latest status. Please try again later."
         },
         de: {
-          topNote:"STEAM-ZWEIG-MONITOR", language:"Sprache", watching:"Öffentlicher Steam-Zweig wird überwacht",
+          topNote:"STEAM-ZWEIG-MONITOR", language:"Sprache", headlineTop:"DAS WARTEN", headlineBottom:"HÖRT NIEMALS AUF.", watching:"Öffentlicher Steam-Zweig wird überwacht",
           subtitle:"Vergangene Zeit seit dem letzten Update der öffentlichen Spielversion.",
           days:"Tage", hours:"Std.", minutes:"Min.", seconds:"Sek.",
           patchTitle:"NEUES UPDATE ERKANNT", patchText:"Eine neue Version von Fear & Hunger 2: Termina ist jetzt verfügbar.",
