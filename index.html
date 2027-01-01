@@ -82,6 +82,61 @@
     .error { display:none; margin-top:12px; color:#e19a8e; font-size:11px; text-align:center; }
     .error.show { display:block; }
 
+
+    /* THE FESTIVAL IS WATCHING: sepia nightmare art direction */
+    :root {
+      --bg:#080706; --panel:rgba(22,18,16,.82); --line:rgba(190,166,139,.19);
+      --text:#e9dfd0; --muted:#9c8d7e; --moon:#c5b69a; --blood:#a94c43;
+      --gold:#c7a46c; --radius:14px;
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 50% 20%,rgba(124,92,72,.19),transparent 40rem),
+        linear-gradient(180deg,#100e0c 0%,#090807 58%,#050505 100%);
+    }
+    body::before { opacity:.78; background:linear-gradient(180deg,rgba(0,0,0,.03) 0%,rgba(0,0,0,.18) 35%,#050505 92%),radial-gradient(ellipse at center,transparent 20%,rgba(0,0,0,.78) 100%); }
+    .nightmare-art { position:fixed; z-index:0; pointer-events:none; top:0; left:50%; transform:translateX(-50%); width:min(1500px,130vw); height:100vh; min-height:760px; opacity:.53; overflow:hidden; }
+    .nightmare-art svg { width:100%; height:100%; display:block; }
+    .nightmare-art .face { transform-origin:50% 18%; animation:face-drift 16s ease-in-out infinite alternate; }
+    @keyframes face-drift { from { transform:translateY(-8px) rotate(-.25deg); } to { transform:translateY(12px) rotate(.25deg); } }
+    .nightmare-vignette { position:fixed; z-index:0; inset:0; pointer-events:none; background:linear-gradient(180deg,transparent 0%,rgba(5,5,5,.15) 27%,#080706 78%),linear-gradient(90deg,#080706 0%,transparent 23%,transparent 77%,#080706 100%); }
+    .stars { opacity:.16; }
+    .shell { z-index:1; }
+    header { border-bottom:1px solid rgba(190,166,139,.12); }
+    .sigil { border-color:#b9a58b77; color:#c5b69a; box-shadow:0 0 24px #c5b69a22; }
+    .sigil::before { background:#c5b69a; box-shadow:0 0 16px #c5b69a; }
+    .statusbar { background:rgba(24,18,15,.72); border-color:#b99c7a2c; color:#d0bfa9; }
+    .dot { background:#c5b69a; box-shadow:0 0 12px #c5b69a; }
+    .hero { padding:92px 0 64px; }
+    .eyebrow { color:#c8b69b; text-shadow:0 1px 14px #000; letter-spacing:.34em; }
+    h1 { text-shadow:0 5px 35px #000,0 1px 2px #000; letter-spacing:-.055em; }
+    h1 span { color:#b49a7c; text-shadow:0 0 35px #9b684b33; }
+    .subtitle { color:#c0b3a5; text-shadow:0 2px 8px #000; }
+    .number { color:#eee5d9; text-shadow:0 0 28px #c5b69a22; }
+    .colon { color:#9c806b; }
+    .metric { background:linear-gradient(145deg,rgba(35,27,22,.88),rgba(14,12,10,.88)); border-color:#c1a68b24; box-shadow:0 16px 40px #0008; backdrop-filter:blur(8px); }
+    .metric-label { color:#a99987; }
+    .metric-value { color:#eee2d3; }
+    .section-label { color:#c1ad96; }
+    .history { background:rgba(20,16,14,.82); border-color:#c1a68b26; }
+    .history-row { border-color:#c1a68b14; }
+    .history-row .build { color:#c9ad8b; }
+    .link-card { background:rgba(28,21,17,.82); border-color:#c1a68b26; color:#d6c6b5; }
+    .link-card:hover { border-color:#c5a27c88; color:#e7d3b8; background:#a77b4c12; }
+    .arrow { color:#c5a27c; }
+    .button { background:rgba(46,34,27,.64); border-color:#c1a68b38; }
+    .button:hover { border-color:#c5a27c99; background:#a77b4c1b; }
+    .button.primary { border-color:#a94c4388; color:#d58d7e; }
+    .audio-control { border-color:#c5a27c55; background:rgba(24,18,15,.88); color:#e0cdb7; }
+    .audio-control.playing .audio-led { background:#c5a27c; box-shadow:0 0 12px #c5a27c; }
+    .patch-banner { border-color:#a94c4388; background:linear-gradient(110deg,#5b211c88,#211916dd); }
+    footer { border-color:#c1a68b1f; }
+    @media (max-width:760px) {
+      .nightmare-art { width:190vw; left:42%; opacity:.38; }
+      .hero { padding:70px 0 46px; }
+    }
+    @media (prefers-reduced-motion:reduce) { .nightmare-art .face { animation:none; } }
+
     /* Lunar atmosphere and interface polish */
     .moon-scene { position:fixed; z-index:0; pointer-events:none; top:7vh; right:max(-9vw, calc((100vw - 1500px)/2)); width:clamp(280px,38vw,590px); aspect-ratio:1; opacity:.34; filter:drop-shadow(0 0 70px #a9cbb455); }
     .moon-disc { position:absolute; inset:0; border-radius:50%; overflow:hidden; background:radial-gradient(circle at 34% 29%,#f0f3e7 0,#c9d7c7 18%,#94a994 49%,#586b5c 76%,#27372c 100%); box-shadow:inset -38px -25px 80px #080c09aa, inset 12px 10px 24px #fff5, 0 0 110px #a5c5a633; }
@@ -114,9 +169,48 @@
 </head>
 <body>
   <div class="stars" aria-hidden="true"></div>
-  <div class="moon-scene" aria-hidden="true"><div class="moon-halo"></div><div class="moon-disc"></div></div>
+  <div class="nightmare-art" aria-hidden="true">
+    <svg viewBox="0 0 1500 1000" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="skin" cx="48%" cy="28%" r="65%"><stop stop-color="#d1c1a9"/><stop offset=".48" stop-color="#988575"/><stop offset="1" stop-color="#382e29"/></radialGradient>
+        <radialGradient id="socket"><stop stop-color="#030303"/><stop offset=".72" stop-color="#080706"/><stop offset="1" stop-color="#30251f"/></radialGradient>
+        <linearGradient id="teeth" x2="0" y2="1"><stop stop-color="#e4d7bf"/><stop offset="1" stop-color="#756556"/></linearGradient>
+        <linearGradient id="building" x2="0" y2="1"><stop stop-color="#62564c"/><stop offset="1" stop-color="#171513"/></linearGradient>
+        <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="3" seed="12"/><feDisplacementMap in="SourceGraphic" scale="8"/></filter>
+        <filter id="blur"><feGaussianBlur stdDeviation="22"/></filter>
+      </defs>
+      <ellipse cx="760" cy="250" rx="440" ry="300" fill="#b29a7d" opacity=".12" filter="url(#blur)"/>
+      <g class="face" filter="url(#rough)">
+        <path d="M330 40 Q380 -55 560 -65 L950 -40 Q1160 10 1195 245 Q1220 490 1080 660 Q950 815 750 825 Q535 800 395 650 Q265 500 285 245 Q290 100 330 40Z" fill="url(#skin)" stroke="#d4c3a9" stroke-opacity=".22" stroke-width="8"/>
+        <path d="M370 245 Q420 125 585 170 Q685 210 670 330 Q650 420 535 425 Q400 410 370 320Z" fill="url(#socket)"/>
+        <path d="M790 170 Q920 100 1055 190 Q1120 270 1080 370 Q1015 445 890 405 Q785 365 790 270Z" fill="url(#socket)"/>
+        <ellipse cx="520" cy="282" rx="92" ry="114" fill="#010101" opacity=".95"/>
+        <ellipse cx="942" cy="270" rx="93" ry="115" fill="#010101" opacity=".96"/>
+        <path d="M670 155 Q735 115 785 150 L760 430 Q730 480 700 430Z" fill="#b6a18b"/>
+        <path d="M684 400 Q738 365 790 405 Q820 470 770 525 Q720 545 680 495Z" fill="#d0bea5"/>
+        <path d="M360 500 Q470 430 600 480 Q730 525 820 480 Q990 420 1120 500 Q1090 675 930 735 Q730 805 520 720 Q400 660 360 500Z" fill="#17110f" stroke="#766353" stroke-width="18"/>
+        <path d="M405 515 Q520 480 630 520 Q745 555 835 515 Q980 470 1080 520 Q1030 590 940 620 Q760 665 570 615 Q455 585 405 515Z" fill="url(#teeth)" opacity=".92"/>
+        <path d="M435 520 L470 594 L500 520 L535 610 L570 526 L605 622 L640 535 L675 630 L710 540 L745 635 L780 535 L815 622 L850 522 L885 608 L920 510 L955 588 L990 500 L1025 560" fill="none" stroke="#392d26" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M395 490 Q500 450 620 490 M820 485 Q980 430 1090 490" fill="none" stroke="#251b17" stroke-width="22" stroke-linecap="round"/>
+        <ellipse cx="405" cy="430" rx="24" ry="15" fill="#e2cfae" opacity=".5"/>
+        <ellipse cx="1095" cy="420" rx="20" ry="13" fill="#e2cfae" opacity=".4"/>
+        <path d="M725 410 Q700 490 745 505" fill="none" stroke="#756354" stroke-width="12" opacity=".6"/>
+      </g>
+      <g fill="url(#building)" stroke="#9a8772" stroke-opacity=".3" stroke-width="3">
+        <path d="M0 820 L0 700 55 700 55 650 120 650 120 720 190 720 190 610 270 610 270 690 340 690 340 1000 0 1000Z"/>
+        <path d="M190 1000 L190 780 250 780 250 730 325 730 325 790 390 790 390 680 480 680 480 1000Z"/>
+        <path d="M1030 1000 L1030 760 1090 760 1090 690 1160 690 1160 740 1220 740 1220 620 1305 620 1305 710 1380 710 1380 650 1450 650 1450 720 1500 720 1500 1000Z"/>
+        <path d="M0 770 L75 720 150 770 M190 805 L270 750 350 805 M1120 790 L1190 735 1260 790 M1300 755 L1380 700 1460 755" fill="none"/>
+      </g>
+      <g stroke="#c3ad91" stroke-opacity=".22" fill="#100e0c">
+        <path d="M80 700 L80 630 L110 590 L140 630 L140 700Z M215 730 L215 660 L250 620 L285 660 L285 730Z M1165 710 L1165 635 L1200 590 L1235 635 L1235 710Z M1340 680 L1340 610 L1375 565 L1410 610 L1410 680Z"/>
+      </g>
+      <path d="M0 920 Q320 860 540 910 T1000 900 T1500 880 L1500 1000 L0 1000Z" fill="#050505" opacity=".85"/>
+    </svg>
+  </div>
+  <div class="nightmare-vignette" aria-hidden="true"></div>
   <canvas id="fireworks" aria-hidden="true"></canvas>
-  <audio id="backgroundMusic" src="./Termina.mp3" preload="auto" loop></audio>
+  <audio id="backgroundMusic" src="./Termina.mp3" preload="auto" autoplay loop></audio>
   <main class="shell">
     <header>
       <div class="brand"><span class="sigil" aria-hidden="true"></span><span>TERMINA<br>PUBLIC BUILD WATCH</span></div>
@@ -311,7 +405,16 @@
       music.addEventListener("error", () => { musicLabel.textContent = "BRAK PLIKU TERMINA.MP3"; });
       // Attempt autoplay; browsers may require the visitor's first interaction.
       music.volume = 0.32;
-      music.play().then(updateMusicButton).catch(updateMusicButton);
+      music.play().then(updateMusicButton).catch(() => {
+        updateMusicButton();
+        const startOnFirstInteraction = () => {
+          music.play().then(updateMusicButton).catch(updateMusicButton);
+          document.removeEventListener("pointerdown", startOnFirstInteraction);
+          document.removeEventListener("keydown", startOnFirstInteraction);
+        };
+        document.addEventListener("pointerdown", startOnFirstInteraction, { once:true });
+        document.addEventListener("keydown", startOnFirstInteraction, { once:true });
+      });
 
       $("refresh").addEventListener("click", refresh);
       $("copyBuild").addEventListener("click", async () => {
