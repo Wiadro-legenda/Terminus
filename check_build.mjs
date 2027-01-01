@@ -47,7 +47,15 @@ try {
 
   status.last_checked = nowIso;
 
-  if (String(status.buildid) !== buildid) {
+  if (status.buildid === null) {
+    // First successful read establishes a baseline, not a newly released patch.
+    status.buildid = buildid;
+    status.timeupdated = timeupdated;
+    status.detected_at = nowIso;
+    status.is_new = false;
+    status.history = [{ buildid, timeupdated, detected_at: nowIso }, ...status.history]
+      .slice(0, 10);
+  } else if (String(status.buildid) !== buildid) {
     status.previous_buildid = status.buildid;
     status.buildid = buildid;
     status.timeupdated = timeupdated;
@@ -59,10 +67,13 @@ try {
       entry,
       ...status.history.filter(item => String(item?.buildid) !== buildid)
     ].slice(0, 10);
-  } else if (status.detected_at) {
+  } else {
+    status.timeupdated = timeupdated;
+    if (status.detected_at) {
     const detectedMs = Date.parse(status.detected_at);
-    if (Number.isFinite(detectedMs) && now.getTime() - detectedMs > 24 * 60 * 60 * 1000) {
-      status.is_new = false;
+      if (Number.isFinite(detectedMs) && now.getTime() - detectedMs > 24 * 60 * 60 * 1000) {
+        status.is_new = false;
+      }
     }
   }
 
