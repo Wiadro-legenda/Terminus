@@ -247,10 +247,29 @@
       .masthead::after { margin-top:15px; }
     }
 
+
+    /* Slow, layered fog drifting behind the artwork */
+    .fog-layer {
+      position:fixed; z-index:0; inset:-18%; pointer-events:none;
+      opacity:.24; filter:blur(34px);
+      background:
+        radial-gradient(ellipse 34% 18% at 18% 58%,rgba(190,174,151,.22),transparent 72%),
+        radial-gradient(ellipse 42% 20% at 76% 48%,rgba(157,143,128,.19),transparent 74%),
+        radial-gradient(ellipse 28% 16% at 52% 82%,rgba(205,190,168,.14),transparent 75%);
+      animation:fog-drift 48s ease-in-out infinite alternate;
+      will-change:transform;
+    }
+    @keyframes fog-drift {
+      from { transform:translate3d(-3%,1%,0) scale(1); }
+      to { transform:translate3d(4%,-2%,0) scale(1.12); }
+    }
+    @media (prefers-reduced-motion:reduce) { .fog-layer { animation:none; } }
+
   </style>
 </head>
 <body>
   <div class="stars" aria-hidden="true"></div>
+  <div class="fog-layer" aria-hidden="true"></div>
   <div class="nightmare-art" aria-hidden="true">
     <svg viewBox="0 0 1500 1000" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -295,13 +314,9 @@
   <audio id="backgroundMusic" src="./Termina.mp3" preload="auto" autoplay loop></audio>
   <main class="shell">
     <div class="masthead" aria-label="Termina Tracker">TERMINA TRACKER</div>
-    <header>
-      <div class="header-tools"><div class="top-note" data-i18n="topNote">STEAM BRANCH MONITOR</div></div>
-    </header>
 
-    <div class="statusbar" id="statusbar" role="status" aria-live="polite">
-      <span class="dot"></span><span id="statusText" data-i18n="watching">Czuwanie nad gałęzią public</span>
-    </div>
+
+
 
     <section class="hero">
       <div class="eyebrow">Fear &amp; Hunger 2: Termina</div>
