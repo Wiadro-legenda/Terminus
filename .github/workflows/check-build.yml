@@ -40,7 +40,7 @@ jobs:
           git commit -m "chore: update public build status"
           git push
 
-      - name: Write private-facing diagnostics to Actions summary
+      - name: Write diagnostics to Actions run summary
         if: always()
         env:
           CHECK_OUTCOME: ${{ steps.check.outcome }}
@@ -86,5 +86,5 @@ jobs:
             lines.push("## Diagnostics unavailable", "", `Could not read status.json: ${error.message}`);
           }
 
-          await appendFile(process.env.GITHUB_STEP_SUMMARY, lines.join("\\n") + "\\n");
+          await appendFile(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
           NODE
