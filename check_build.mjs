@@ -5,6 +5,7 @@ const API_URL = `https://api.steamcmd.net/v1/info/${APP_ID}`;
 const STATUS_PATH = new URL("./status.json", import.meta.url);
 const REPORT_DIR = new URL("./reports/", import.meta.url);
 const REPORT_PATH = new URL("./reports/checks.jsonl", import.meta.url);
+const HUMAN_REPORT_PATH = new URL("./reports/README.md", import.meta.url);
 const now = new Date();
 const nowIso = now.toISOString();
 
@@ -29,6 +30,60 @@ function reportBase(result) {
 async function appendReport(report) {
   await mkdir(REPORT_DIR, { recursive: true });
   await appendFile(REPORT_PATH, JSON.stringify(report) + "\n", "utf8");
+  await writeHumanReport();
+}
+
+async function writeHumanReport() {
+  const raw = await readFile(REPORT_PATH, "utf8");
+  const reports = raw.split("\\n").filter(Boolean).map(line => JSON.parse(line)).reverse();
+  const recent = reports.slice(0, 100);
+  const latest = recent[0];
+
+  const displayDate = value => {
+    if (!value) return "Brak danych";
+    const date = new Date(value);
+    return Number.isNaN(date.getTime())
+      ? String(value)
+      : new Intl.DateTimeFormat("pl-PL", {
+          timeZone: "Europe/Warsaw",
+          dateStyle: "medium",
+          timeStyle: "medium"
+        }).format(date);
+  };
+  const cell = value => String(value ?? "Brak danych").replaceAll("|", "\\|").replaceAll("\\n", " ");
+
+  const lines = [
+    "# Raport sprawdzania Fear & Hunger 2: Termina",
+    "",
+    "Czytelny dziennik automatycznych kontroli publicznej wersji gry na Steam. Kontrola uruchamia się co 15 minut.",
+    "",
+    latest ? "## Ostatnie sprawdzenie" : "## Brak sprawdzeń",
+    ""
+  ];
+
+  if (latest) {
+    lines.push(
+      latest.result === "success" ? " **Wynik: OK**" : " **Wynik: BŁĄD**",
+      "",
+      `**Kiedy:** ${displayDate(latest.checked_at)} (czas polski)`,
+      `**Aktualny build:** ${cell(latest.build_id)}`,
+      `**Wykryto nową wersję:** ${latest.build_changed === true ? "TAK" : latest.build_changed === false ? "Nie" : "Nie wiadomo"}`,
+      `**Data wydania buildu:** ${displayDate(latest.build_release_time_utc)}`
+    );
+    if (latest.error) lines.push(`**Błąd:** ${cell(latest.error)}`);
+    if (latest.workflow_run_id) lines.push(`**Log tej kontroli:** [otwórz przebieg GitHub Actions](https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${latest.workflow_run_id})`);
+    lines.push("", "## Historia kontroli", "", "| Data i godzina (PL) | Wynik | Build | Nowy build? | Wydanie buildu |", "|---|---|---:|---|---|");
+    for (const item of recent) {
+      const result = item.result === "success" ? "OK" : "BŁĄD";
+      const changed = item.build_changed === true ? "TAK" : item.build_changed === false ? "Nie" : "—";
+      const release = item.build_release_time_utc ? displayDate(item.build_release_time_utc) : "—";
+      lines.push(`|${cell(displayDate(item.checked_at))}|${result}|${cell(item.build_id)}|${changed}|${cell(release)}|`);
+      if (item.error) lines.push("", `**Błąd z ${cell(displayDate(item.checked_at))}:** ${cell(item.error)}`, "");
+    }
+    lines.push("", `Pokazano ${recent.length} ostatnich kontroli. Pełne surowe archiwum: [checks.jsonl](./checks.jsonl).`);
+  }
+
+  await writeFile(HUMAN_REPORT_PATH, lines.join("\\n") + "\\n", "utf8");
 }
 
 try {
