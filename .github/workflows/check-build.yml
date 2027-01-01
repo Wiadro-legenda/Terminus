@@ -24,6 +24,7 @@ jobs:
           ref: ${{ github.ref_name }}
 
       - name: Check public Steam build
+        id: check
         run: node check_build.mjs
 
       - name: Commit status when changed
@@ -38,3 +39,52 @@ jobs:
           git add status.json
           git commit -m "chore: update public build status"
           git push
+
+      - name: Write private-facing diagnostics to Actions summary
+        if: always()
+        env:
+          CHECK_OUTCOME: ${{ steps.check.outcome }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFile, appendFile } from "node:fs/promises";
+
+          const lines = [
+            "# Termina · Build monitor diagnostics",
+            "",
+            `**Check result:** ${process.env.CHECK_OUTCOME ?? "unknown"}`,
+            `**Job result:** ${process.env.JOB_STATUS ?? "unknown"}`,
+            ""
+          ];
+
+          try {
+            const status = JSON.parse(await readFile("status.json", "utf8"));
+            const date = value => {
+              if (!value) return "No data";
+              const parsed = new Date(value);
+              return Number.isNaN(parsed.getTime()) ? String(value) : parsed.toLocaleString("en-GB", { timeZone: "Europe/Warsaw", timeZoneName: "short" });
+            };
+            lines.push(
+              "## Current Steam public branch",
+              "",
+              `- Current build ID: ${status.buildid ?? "No data"}`,
+              `- Previous build ID: ${status.previous_buildid ?? "No data"}`,
+              `- Last checked: ${date(status.last_checked)}`,
+              `- Build release time: ${date(status.timeupdated)}`,
+              `- Detected at: ${date(status.detected_at)}`,
+              `- New build alert active: ${status.is_new === true ? "YES" : "No"}`,
+              "",
+              "## Recent detected builds",
+              "",
+              "| Build ID | Detected at | Released |",
+              "|---|---|---|"
+            );
+            for (const item of (status.history ?? []).slice(0, 10)) {
+              lines.push(`| ${item.buildid ?? "—"} | ${date(item.detected_at)} | ${date(item.timeupdated)} |`);
+            }
+          } catch (error) {
+            lines.push("## Diagnostics unavailable", "", `Could not read status.json: ${error.message}`);
+          }
+
+          await appendFile(process.env.GITHUB_STEP_SUMMARY, lines.join("\\n") + "\\n");
+          NODE
