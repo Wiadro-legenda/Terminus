@@ -308,6 +308,7 @@
       });
       music.addEventListener("play", updateMusicButton);
       music.addEventListener("pause", updateMusicButton);
+      music.addEventListener("error", () => { musicLabel.textContent = "BRAK PLIKU TERMINA.MP3"; });
       // Attempt autoplay; browsers may require the visitor's first interaction.
       music.volume = 0.32;
       music.play().then(updateMusicButton).catch(updateMusicButton);
