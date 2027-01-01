@@ -335,7 +335,7 @@
         <strong data-i18n="patchTitle">WYKRYTO NOWY PUBLICZNY PATCH</strong>
         <p data-i18n="patchText">Steam udostępnił nowy build gry.</p>
       </div>
-      <div class="auto-note" id="autoNote"><span class="audio-led"></span> <span data-i18n="autoNote">Muzyka i dane aktualizują się automatycznie</span></div>
+      <div class="auto-note" id="autoNote"><span class="audio-led" aria-hidden="true"></span> <span data-i18n="autoNote">Muzyka i dane aktualizują się automatycznie</span> <button class="button audio-control" id="musicToggle" type="button" aria-pressed="false"><span class="audio-led" aria-hidden="true"></span><span id="musicToggleText">PLAY MUSIC</span></button></div>
       <div class="error" id="error" role="alert"></div>
     </section>
 
@@ -547,19 +547,37 @@
         }
       }
 
-      // Autoplay is attempted immediately. If the browser blocks audio, retry silently
-      // after the visitor's first interaction anywhere on the page.
+      // Browsers may block autoplay. Keep an explicit, reliable playback control visible.
       const music = $("backgroundMusic");
+      const musicToggle = $("musicToggle");
+      const musicToggleText = $("musicToggleText");
       music.volume = 0.28;
-      music.play().catch(() => {
-        const resumeMusic = () => {
-          music.play().catch(() => {});
-          document.removeEventListener("pointerdown", resumeMusic);
-          document.removeEventListener("keydown", resumeMusic);
-        };
-        document.addEventListener("pointerdown", resumeMusic, { once:true });
-        document.addEventListener("keydown", resumeMusic, { once:true });
+
+      function syncMusicControl() {
+        const playing = !music.paused && !music.ended;
+        musicToggle.classList.toggle("playing", playing);
+        musicToggle.setAttribute("aria-pressed", String(playing));
+        musicToggleText.textContent = playing ? "PAUSE MUSIC" : "PLAY MUSIC";
+      }
+
+      music.addEventListener("play", syncMusicControl);
+      music.addEventListener("pause", syncMusicControl);
+      music.addEventListener("ended", syncMusicControl);
+      musicToggle.addEventListener("click", async () => {
+        if (!music.paused && !music.ended) {
+          music.pause();
+          return;
+        }
+        try {
+          await music.play();
+        } catch (error) {
+          musicToggleText.textContent = "AUDIO UNAVAILABLE";
+        }
       });
+
+      // Attempt autoplay, then let the visitor start playback with the button if blocked.
+      music.play().catch(() => syncMusicControl());
+      syncMusicControl();
 
       // Canvas fireworks: lightweight particles, no external dependencies.
       const canvas = $("fireworks"), ctx = canvas.getContext("2d");
