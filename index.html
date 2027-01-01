@@ -303,10 +303,10 @@
     <section class="ritual" aria-labelledby="ritualTitle">
       <div class="ritual-mark" aria-hidden="true">☽</div>
       <div class="ritual-inner">
-        <div class="ritual-kicker" data-i18n="ritualKicker">THE EMPTY SCROLL RITUAL</div>
+        <div class="ritual-kicker" data-i18n="ritualKicker">THE PRAYER RITUAL</div>
         <h2 id="ritualTitle" data-i18n="ritualTitle">Pray for an update.</h2>
         <p class="ritual-copy" data-i18n="ritualCopy">Przepisz modlitwę dokładnie tak, jak widzisz poniżej. Wielkość liter ma znaczenie.</p>
-        <div class="prayer" id="prayerText">EMPTY SCROLL O LORD GIVE UPDATE</div>
+        <div class="prayer" id="prayerText">O LORD GIVE UPDATE</div>
         <form id="ritualForm" autocomplete="off">
           <input class="ritual-input" id="prayerInput" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Type the prayer exactly..." aria-label="Write the prayer">
           <button class="ritual-submit" id="prayerSubmit" type="submit"><span data-i18n="ritualButton">OFFER YOUR PRAYER</span><span aria-hidden="true">↗</span></button>
@@ -386,11 +386,11 @@
           sourceSteamdb:"Dane na SteamDB", sourceGame:"Fear & Hunger 2: Termina na Steam",
           footerLeft:"NIEOFICJALNY TRACKER SPOŁECZNOŚCIOWY", footerRight:"SPRAWDZANIE CO 15 MIN · CZAS WARSZAWSKI",
           newStatus:"Wykryto nową aktualizację publiczną!", error:"Nie udało się pobrać aktualnego statusu. Spróbuj ponownie później.",
-          ritualKicker:"RYTUAŁ PUSTEGO ZWOJU", ritualTitle:"Módl się o aktualizację.", ritualCopy:"Przepisz modlitwę dokładnie tak, jak widzisz poniżej. Wielkość liter ma znaczenie.",
+          ritualKicker:"RYTUAŁ MODLITWY", ritualTitle:"Módl się o aktualizację.", ritualCopy:"Przepisz modlitwę dokładnie tak, jak widzisz poniżej. Wielkość liter ma znaczenie.",
           ritualButton:"ZŁÓŻ MODLITWĘ", ritualInitial:"Bogowie słuchają. Chyba.", ritualCountLabel:"MODLITWY WYSŁANE PRZEZ SPOŁECZNOŚĆ",
           ritualCountNote:"Wspólny licznik wszystkich poprawnych modlitw na tej stronie.", ritualPlaceholder:"Wpisz modlitwę dokładnie...",
           ritualWrong:"Niepoprawna modlitwa. Wielkość liter i każda spacja muszą się zgadzać.", ritualSent:"Modlitwa dotarła do pustki. Oby odpowiedziała.",
-          ritualAlready:"Twoja modlitwa została już zapisana na tym urządzeniu.", ritualError:"Nie udało się wysłać modlitwy. Spróbuj ponownie."
+          ritualAlready:"Twoja modlitwa została już zapisana w tej przeglądarce.", ritualError:"Nie udało się wysłać modlitwy. Spróbuj ponownie."
         },
         en: {
           topNote:"STEAM BRANCH MONITOR", language:"Language", headlineTop:"THE WAITING", headlineBottom:"NEVER ENDS.", watching:"Monitoring the public Steam branch",
@@ -401,11 +401,11 @@
           sourceSteamdb:"SteamDB data", sourceGame:"Fear & Hunger 2: Termina on Steam",
           footerLeft:"UNOFFICIAL COMMUNITY TRACKER", footerRight:"CHECKED EVERY 15 MIN · WARSAW TIME",
           newStatus:"A new public update has been detected!", error:"Could not load the latest status. Please try again later.",
-          ritualKicker:"THE EMPTY SCROLL RITUAL", ritualTitle:"Pray for an update.", ritualCopy:"Copy the prayer exactly as shown below. Capitalization matters.",
+          ritualKicker:"THE PRAYER RITUAL", ritualTitle:"Pray for an update.", ritualCopy:"Copy the prayer exactly as shown below. Capitalization matters.",
           ritualButton:"OFFER YOUR PRAYER", ritualInitial:"The gods are listening. Probably.", ritualCountLabel:"PRAYERS SENT BY THE COMMUNITY",
           ritualCountNote:"A shared counter of all valid prayers on this page.", ritualPlaceholder:"Type the prayer exactly...",
           ritualWrong:"Incorrect prayer. Every capital letter and space must match.", ritualSent:"Your prayer has entered the void. May it answer.",
-          ritualAlready:"Your prayer has already been recorded on this device.", ritualError:"Could not send your prayer. Please try again."
+          ritualAlready:"Your prayer has already been recorded on this browser.", ritualError:"Could not send your prayer. Please try again."
         },
         de: {
           topNote:"STEAM-ZWEIG-MONITOR", language:"Sprache", headlineTop:"DAS WARTEN", headlineBottom:"HÖRT NIEMALS AUF.", watching:"Öffentlicher Steam-Zweig wird überwacht",
@@ -416,11 +416,11 @@
           sourceSteamdb:"Daten auf SteamDB", sourceGame:"Fear & Hunger 2: Termina auf Steam",
           footerLeft:"INOFFIZIELLER COMMUNITY-TRACKER", footerRight:"PRÜFUNG ALLE 15 MIN · WARSCHAUER ZEIT",
           newStatus:"Ein neues öffentliches Update wurde erkannt!", error:"Der aktuelle Status konnte nicht geladen werden. Bitte später erneut versuchen.",
-          ritualKicker:"DAS RITUAL DER LEEREN SCHRIFTROLLE", ritualTitle:"Bete um ein Update.", ritualCopy:"Schreibe das Gebet genau wie unten angezeigt ab. Groß- und Kleinschreibung ist wichtig.",
+          ritualKicker:"DAS GEBETSRITUAL", ritualTitle:"Bete um ein Update.", ritualCopy:"Schreibe das Gebet genau wie unten angezeigt ab. Groß- und Kleinschreibung ist wichtig.",
           ritualButton:"GEBET DARBRINGEN", ritualInitial:"Die Götter hören zu. Vermutlich.", ritualCountLabel:"GEBETE DER COMMUNITY",
           ritualCountNote:"Ein gemeinsamer Zähler aller gültigen Gebete auf dieser Seite.", ritualPlaceholder:"Gebet exakt eingeben...",
           ritualWrong:"Falsches Gebet. Großschreibung und Leerzeichen müssen exakt stimmen.", ritualSent:"Dein Gebet ist in der Leere angekommen. Hoffentlich antwortet sie.",
-          ritualAlready:"Dein Gebet wurde auf diesem Gerät bereits gezählt.", ritualError:"Gebet konnte nicht gesendet werden. Bitte erneut versuchen."
+          ritualAlready:"Dein Gebet wurde in diesem Browser bereits gezählt.", ritualError:"Gebet konnte nicht gesendet werden. Bitte erneut versuchen."
         }
       };
       function applyLanguage(language) {
@@ -550,11 +550,16 @@
       }
 
       // Shared community counter. The third-party service stores the total globally.
-      const ritualEndpoint = "https://counterapi.com/api/wiadro-legenda.github.io/empty-scroll/empty-scroll-prayer";
+      // CounterAPI V1 was retired in August 2026. V2 requires a registered workspace.
+      // Set this to the public CounterAPI V2 workspace once provisioned.
+      const ritualWorkspace = ""; 
+      const ritualEndpoint = ritualWorkspace ? "https://api.counterapi.dev/v2/" + encodeURIComponent(ritualWorkspace) + "/termina-prayers" : "";
       const ritualStorageKey = "termina-empty-scroll-prayer-sent";
       async function loadRitualCount() {
+        if (!ritualEndpoint) { $("ritualCount").textContent = "—"; return; }
         try {
-          const response = await fetch(ritualEndpoint + "?readOnly=true", { cache:"no-store" });
+          if (!ritualEndpoint) throw new Error("CounterAPI workspace is not configured");
+          const response = await fetch(ritualEndpoint + "/up", { cache:"no-store" });
           if (!response.ok) throw new Error("Counter unavailable");
           const data = await response.json();
           if (typeof data.value !== "number") throw new Error("Invalid counter response");
@@ -569,7 +574,7 @@
         const input = $("prayerInput");
         const button = $("prayerSubmit");
         feedback.className = "ritual-feedback";
-        if (input.value !== "EMPTY SCROLL O LORD GIVE UPDATE") {
+        if (input.value !== "O LORD GIVE UPDATE") {
           feedback.textContent = translations[currentLanguage].ritualWrong;
           feedback.classList.add("fail");
           return;
