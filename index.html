@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b0a">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <meta name="description" content="Niezależny tracker ostatniego publicznego buildu Fear & Hunger 2: Termina na Steamie.">
   <title>TERMINA / PUBLIC BUILD WATCH</title>
   <style>
@@ -80,13 +81,42 @@
     footer { display:flex; justify-content:space-between; gap:15px; margin-top:44px; padding-top:18px; border-top:1px solid var(--line); color:#68746a; font:9px var(--mono); letter-spacing:.08em; }
     .error { display:none; margin-top:12px; color:#e19a8e; font-size:11px; text-align:center; }
     .error.show { display:block; }
+
+    /* Lunar atmosphere and interface polish */
+    .moon-scene { position:fixed; z-index:0; pointer-events:none; top:7vh; right:max(-9vw, calc((100vw - 1500px)/2)); width:clamp(280px,38vw,590px); aspect-ratio:1; opacity:.34; filter:drop-shadow(0 0 70px #a9cbb455); }
+    .moon-disc { position:absolute; inset:0; border-radius:50%; overflow:hidden; background:radial-gradient(circle at 34% 29%,#f0f3e7 0,#c9d7c7 18%,#94a994 49%,#586b5c 76%,#27372c 100%); box-shadow:inset -38px -25px 80px #080c09aa, inset 12px 10px 24px #fff5, 0 0 110px #a5c5a633; }
+    .moon-disc::before { content:""; position:absolute; inset:0; opacity:.45; background:radial-gradient(ellipse at 30% 42%,#596b5b 0 5%,transparent 5.5%),radial-gradient(ellipse at 62% 25%,#667968 0 8%,transparent 8.5%),radial-gradient(ellipse at 68% 64%,#526554 0 12%,transparent 12.5%),radial-gradient(ellipse at 37% 76%,#536655 0 7%,transparent 7.5%),radial-gradient(ellipse at 48% 50%,#718572 0 4%,transparent 4.5%); filter:blur(2px); }
+    .moon-disc::after { content:""; position:absolute; inset:0; border-radius:50%; background:linear-gradient(110deg,transparent 38%,#050806aa 100%); }
+    .moon-halo { position:absolute; inset:-18%; border-radius:50%; border:1px solid #c5ddc522; box-shadow:0 0 50px #a8c9a922,inset 0 0 45px #a8c9a911; }
+    .stars { position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.45; background-image:radial-gradient(1px 1px at 12% 18%,#e6f0df 98%,transparent),radial-gradient(1px 1px at 76% 13%,#dce8d7 98%,transparent),radial-gradient(1.5px 1.5px at 89% 39%,#e6f0df 98%,transparent),radial-gradient(1px 1px at 23% 68%,#dce8d7 98%,transparent),radial-gradient(1px 1px at 61% 82%,#e6f0df 98%,transparent),radial-gradient(1px 1px at 6% 52%,#dce8d7 98%,transparent); background-size:370px 310px; }
+    .shell { z-index:1; }
+    .hero { position:relative; }
+    .hero::before { content:""; position:absolute; z-index:-1; width:min(760px,100%); height:390px; left:50%; top:5px; transform:translateX(-50%); background:radial-gradient(ellipse,#8fb59612,transparent 68%); pointer-events:none; }
+    .metric { position:relative; overflow:hidden; box-shadow:0 12px 38px #0003; transition:transform .25s,border-color .25s,box-shadow .25s; }
+    .metric::after { content:""; position:absolute; width:90px; height:90px; right:-42px; top:-42px; border-radius:50%; border:1px solid #9dbda51c; box-shadow:0 0 0 12px #9dbda508,0 0 0 25px #9dbda505; }
+    .metric:hover { transform:translateY(-3px); border-color:#8fb59655; box-shadow:0 18px 44px #0005,0 0 25px #8fb5960b; }
+    .statusbar { backdrop-filter:blur(12px); box-shadow:0 8px 30px #0003; }
+    .section-label { margin-top:34px; }
+    .history-row:not(.head):hover { background:#8fb5960a; }
+    .link-card { min-height:58px; box-shadow:0 8px 25px #0002; }
+    .audio-control { display:inline-flex; align-items:center; gap:9px; margin-top:16px; padding:9px 13px; border:1px solid #8fb59638; border-radius:999px; background:#101711bb; color:#b9cbb9; font:10px var(--mono); letter-spacing:.08em; cursor:pointer; backdrop-filter:blur(12px); }
+    .audio-control:hover { border-color:#8fb59688; color:#e8eee8; }
+    .audio-control .audio-led { width:7px; height:7px; border-radius:50%; background:#69766a; }
+    .audio-control.playing .audio-led { background:#8fb596; box-shadow:0 0 12px #8fb596; animation:pulse 1.6s infinite; }
+    .hero .eyebrow, .hero h1, .hero .subtitle, .timer, .quiet-actions, .patch-banner, .audio-control { position:relative; }
+    @media (max-width:760px) { .moon-scene { top:9vh; right:-34vw; width:76vw; opacity:.22; } }
+    @media (max-width:480px) { .moon-scene { top:11vh; right:-44vw; width:88vw; opacity:.17; } }
+
     @media (max-width:760px) { .metrics { grid-template-columns:repeat(2,1fr); } .links { grid-template-columns:repeat(2,1fr); } .hero { padding:58px 0 38px; } }
     @media (max-width:480px) { .shell { width:calc(100% - 28px); padding-top:20px; } header { padding-bottom:22px; } .top-note { display:none; } .timer { gap:6px; margin:34px auto 25px; } .unit { min-width:53px; } .unit-label { font-size:8px; letter-spacing:.08em; } .metric { min-height:116px; padding:15px; } .history-row { grid-template-columns:.8fr 1.3fr; } .history-row > :last-child { grid-column:1 / -1; } .history-row.head > :last-child { display:none; } footer { flex-direction:column; } }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; } }
   </style>
 </head>
 <body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="moon-scene" aria-hidden="true"><div class="moon-halo"></div><div class="moon-disc"></div></div>
   <canvas id="fireworks" aria-hidden="true"></canvas>
+  <audio id="backgroundMusic" src="./Termina.mp3" preload="auto" loop></audio>
   <main class="shell">
     <header>
       <div class="brand"><span class="sigil" aria-hidden="true"></span><span>TERMINA<br>PUBLIC BUILD WATCH</span></div>
@@ -115,6 +145,7 @@
         <p>Gałąź public otrzymała nowy build. Niech księżyc będzie łaskawy.</p>
         <button class="button primary" id="replayFireworks">Odpal fajerwerki ponownie</button>
       </div>
+      <button class="audio-control" id="musicToggle" type="button" aria-label="Włącz lub wyłącz muzykę"><span class="audio-led"></span><span id="musicLabel">WŁĄCZ MUZYKĘ</span></button>
       <div class="quiet-actions">
         <button class="button" id="testFireworks">✳ Testuj fajerwerki</button>
         <button class="button" id="refresh">↻ Odśwież status</button>
@@ -259,6 +290,27 @@
           button.disabled = false; button.textContent = "↻ Odśwież status";
         }
       }
+
+
+      const music = $("backgroundMusic");
+      const musicToggle = $("musicToggle");
+      const musicLabel = $("musicLabel");
+      function updateMusicButton() {
+        const playing = !music.paused;
+        musicToggle.classList.toggle("playing", playing);
+        musicLabel.textContent = playing ? "MUZYKA GRA · WYŁĄCZ" : "WŁĄCZ MUZYKĘ";
+      }
+      musicToggle.addEventListener("click", async () => {
+        if (music.paused) {
+          try { await music.play(); } catch { musicLabel.textContent = "NIE MOŻNA ODTWORZYĆ"; }
+        } else music.pause();
+        updateMusicButton();
+      });
+      music.addEventListener("play", updateMusicButton);
+      music.addEventListener("pause", updateMusicButton);
+      // Attempt autoplay; browsers may require the visitor's first interaction.
+      music.volume = 0.32;
+      music.play().then(updateMusicButton).catch(updateMusicButton);
 
       $("refresh").addEventListener("click", refresh);
       $("copyBuild").addEventListener("click", async () => {
