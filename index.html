@@ -169,6 +169,11 @@
     .patch-banner p { margin-bottom:0; }
     .error { margin:16px auto 0; max-width:600px; }
     footer { margin-top:30px; font-size:8px; }
+    .language-shortcuts { display:flex; align-items:center; gap:7px; }
+    .language-shortcuts button { padding:5px 7px; border:1px solid transparent; border-radius:5px; color:#9c8d7e; background:transparent; font:10px var(--mono); letter-spacing:.12em; cursor:pointer; }
+    .language-shortcuts button:hover, .language-shortcuts button[aria-pressed="true"] { color:#e8ddcc; border-color:#c5a27c55; background:#c5a27c12; }
+    .language-shortcuts button:focus-visible { outline:2px solid #c5b69a; outline-offset:3px; }
+    @media(max-width:560px) { footer { align-items:center; } .language-shortcuts { justify-content:center; } }
     @media (max-width:560px) {
       .shell { width:calc(100% - 28px); }
       .hero { padding:48px 0 34px; }
@@ -291,8 +296,7 @@
   <main class="shell">
     <div class="masthead" aria-label="Termina Tracker">TERMINA TRACKER</div>
     <header>
-      <div class="brand"><span class="sigil" aria-hidden="true"></span><span>TERMINA<br>TRACKER</span></div>
-      <div class="header-tools"><div class="top-note" data-i18n="topNote">STEAM BRANCH MONITOR</div><div class="language-wrap"><label class="language-label" for="languageSelect" data-i18n="language">Język</label><select id="languageSelect" aria-label="Language"><option value="pl">🇵🇱 Polski</option><option value="en">🇬🇧 English</option><option value="de">🇩🇪 Deutsch</option></select></div></div>
+      <div class="header-tools"><div class="top-note" data-i18n="topNote">STEAM BRANCH MONITOR</div></div>
     </header>
 
     <div class="statusbar" id="statusbar" role="status" aria-live="polite">
@@ -342,7 +346,7 @@
 
     <div class="source-note"><span data-i18n="sourceIntro">Dane publicznej gałęzi Steam</span> · <a href="https://steamdb.info/app/2171440/depots/" target="_blank" rel="noopener noreferrer" data-i18n="sourceSteamdb">Źródło danych: SteamDB</a> · <a href="https://store.steampowered.com/app/2171440/Fear_Hunger_2_Termina/" target="_blank" rel="noopener noreferrer" data-i18n="sourceGame">Strona gry na Steam</a></div>
 
-    <footer><span data-i18n="footerLeft">NIEOFICJALNY TRACKER SPOŁECZNOŚCIOWY</span><span data-i18n="footerRight">SPRAWDZANIE CO 15 MIN · CZAS WARSZAWSKI</span></footer>
+    <footer><span data-i18n="footerLeft">UNOFFICIAL COMMUNITY TRACKER</span><span data-i18n="footerRight">CHECKED EVERY 15 MIN · WARSAW TIME</span><nav class="language-shortcuts" aria-label="Choose language"><button type="button" data-language="en" aria-label="English">EN</button><button type="button" data-language="es" aria-label="Español">ES</button><button type="button" data-language="pl" aria-label="Polski">PL</button><button type="button" data-language="de" aria-label="Deutsch">DE</button></nav></footer>
   </main>
 
   <script>
@@ -395,7 +399,7 @@
         }
       }
 
-      let currentLanguage = "pl";
+      let currentLanguage = "en";
       let latestPatch = false;
       const translations = {
         pl: {
@@ -428,6 +432,21 @@
           ritualWrong:"Incorrect prayer. Every capital letter and space must match.", ritualSent:"Your prayer has entered the void. May it answer.",
           ritualAlready:"Your prayer has already been recorded on this browser.", ritualError:"Could not send your prayer. Please try again."
         },
+        es: {
+          topNote:"MONITOR DE LA RAMA DE STEAM", language:"Idioma", headlineTop:"LA ESPERA", headlineBottom:"NUNCA TERMINA.", watching:"Supervisando la rama pública de Steam",
+          subtitle:"Tiempo transcurrido desde la última actualización de la versión pública del juego.",
+          days:"días", hours:"h", minutes:"min", seconds:"seg",
+          patchTitle:"NUEVA ACTUALIZACIÓN DETECTADA", patchText:"Ya está disponible una nueva versión de Fear & Hunger 2: Termina.",
+          autoNote:"La música y los datos se actualizan automáticamente", sourceIntro:"Enlaces útiles",
+          sourceSteamdb:"Datos de SteamDB", sourceGame:"Fear & Hunger 2: Termina en Steam",
+          footerLeft:"RASTREADOR COMUNITARIO NO OFICIAL", footerRight:"COMPROBACIÓN CADA 15 MIN · HORA DE VARSOVIA",
+          newStatus:"¡Se ha detectado una nueva actualización pública!", error:"No se pudo cargar el estado más reciente. Inténtalo de nuevo más tarde.",
+          ritualKicker:"EL RITUAL DE LA ORACIÓN", ritualTitle:"Reza por una actualización.", ritualCopy:"Copia la oración exactamente como aparece abajo. Las mayúsculas importan.",
+          ritualButton:"OFRECER ORACIÓN", ritualInitial:"Los dioses escuchan. Probablemente.", ritualCountLabel:"ORACIONES ENVIADAS POR LA COMUNIDAD",
+          ritualCountNote:"Contador compartido de todas las oraciones válidas en esta página.", ritualPlaceholder:"Escribe la oración exactamente...",
+          ritualWrong:"Oración incorrecta. Las mayúsculas y los espacios deben coincidir exactamente.", ritualSent:"Tu oración ha llegado al vacío. Ojalá responda.",
+          ritualAlready:"Tu oración ya se ha registrado en este navegador.", ritualError:"No se pudo enviar la oración. Inténtalo de nuevo."
+        },
         de: {
           topNote:"STEAM-ZWEIG-MONITOR", language:"Sprache", headlineTop:"DAS WARTEN", headlineBottom:"HÖRT NIEMALS AUF.", watching:"Öffentlicher Steam-Zweig wird überwacht",
           subtitle:"Vergangene Zeit seit dem letzten Update der öffentlichen Spielversion.",
@@ -445,13 +464,15 @@
         }
       };
       function applyLanguage(language) {
-        currentLanguage = translations[language] ? language : "pl";
-        dateFormat = new Intl.DateTimeFormat(({pl:"pl-PL",en:"en-GB",de:"de-DE"})[currentLanguage], {
+        currentLanguage = translations[language] ? language : "en";
+        dateFormat = new Intl.DateTimeFormat(({en:"en-GB",es:"es-ES",pl:"pl-PL",de:"de-DE"})[currentLanguage], {
           timeZone:"Europe/Warsaw", year:"numeric", month:"2-digit", day:"2-digit",
           hour:"2-digit", minute:"2-digit", second:"2-digit"
         });
         document.documentElement.lang = currentLanguage;
-        $("languageSelect").value = currentLanguage;
+        document.querySelectorAll(".language-shortcuts button").forEach(button => {
+          button.setAttribute("aria-pressed", String(button.dataset.language === currentLanguage));
+        });
         document.querySelectorAll("[data-i18n]").forEach(node => {
           const key = node.dataset.i18n;
           if (translations[currentLanguage][key]) node.textContent = translations[currentLanguage][key];
@@ -460,11 +481,14 @@
         $("prayerInput").placeholder = translations[currentLanguage].ritualPlaceholder;
         updateTimer();
       }
-      $("languageSelect").addEventListener("change", event => {
-        try { localStorage.setItem("termina-language", event.target.value); } catch {}
-        applyLanguage(event.target.value);
+      document.querySelectorAll(".language-shortcuts button").forEach(button => {
+        button.addEventListener("click", () => {
+          const language = button.dataset.language;
+          try { localStorage.setItem("termina-language", language); } catch {}
+          applyLanguage(language);
+        });
       });
-      try { applyLanguage(localStorage.getItem("termina-language") || "pl"); } catch { applyLanguage("pl"); }
+      try { applyLanguage(localStorage.getItem("termina-language") || "en"); } catch { applyLanguage("en"); }
 
       function render(data) {
         buildTimestamp = Number.isFinite(Number(data.timeupdated)) && data.timeupdated !== null
@@ -575,7 +599,7 @@
 
       function formatRitualCount(value) {
         $("ritualCount").textContent = new Intl.NumberFormat(
-          ({pl:"pl-PL",en:"en-GB",de:"de-DE"})[currentLanguage]
+          ({en:"en-GB",es:"es-ES",pl:"pl-PL",de:"de-DE"})[currentLanguage]
         ).format(value);
       }
 
