@@ -140,6 +140,47 @@
     @media (max-width:760px) { .metrics { grid-template-columns:repeat(2,1fr); } .links { grid-template-columns:repeat(2,1fr); } .hero { padding:58px 0 38px; } }
     @media (max-width:480px) { .shell { width:calc(100% - 28px); padding-top:20px; } header { padding-bottom:22px; } .top-note { display:none; } .timer { gap:6px; margin:34px auto 25px; } .unit { min-width:53px; } .unit-label { font-size:8px; letter-spacing:.08em; } .metric { min-height:116px; padding:15px; } .history-row { grid-template-columns:.8fr 1.3fr; } .history-row > :last-child { grid-column:1 / -1; } .history-row.head > :last-child { display:none; } footer { flex-direction:column; } }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; } }
+
+    /* Simplified, reader-first layout */
+    .shell { width:min(940px,calc(100% - 36px)); padding-top:24px; }
+    header { padding-bottom:18px; }
+    .top-note { font-size:9px; }
+    .statusbar { width:fit-content; max-width:100%; margin:22px auto 0; padding:9px 14px; font-size:11px; }
+    .hero { padding:56px 0 42px; }
+    .eyebrow { font-size:10px; }
+    h1 { font-size:clamp(32px,6vw,58px); margin:14px 0 12px; }
+    .subtitle { max-width:520px; margin:0 auto; font-size:14px; }
+    .timer { margin:36px auto 24px; gap:clamp(7px,2.4vw,24px); }
+    .number { font-size:clamp(30px,6vw,56px); }
+    .unit-label { font-size:10px; }
+    .auto-note { display:flex; align-items:center; justify-content:center; gap:9px; margin:24px auto 0; color:#b7a795; font-size:10px; letter-spacing:.04em; }
+    .auto-note .audio-led { width:7px; height:7px; border-radius:50%; background:#bda789; box-shadow:0 0 10px #bda789; }
+    .section-label { margin:22px 0 12px; }
+    .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .metric { min-height:104px; padding:17px 18px; }
+    .metric-value { margin-top:14px; font-size:clamp(14px,2vw,19px); }
+    .metric-value.small { font-size:12px; }
+    .history { margin-bottom:20px; }
+    .source-note { margin:28px 0 0; text-align:center; color:#938374; font-size:10px; }
+    .source-note a { color:#c2aa8d; text-decoration:none; border-bottom:1px solid #c2aa8d55; }
+    .source-note a:hover { color:#eee0cf; }
+    .patch-banner { text-align:center; padding:16px; }
+    .patch-banner strong { font-size:11px; }
+    .patch-banner p { margin-bottom:0; }
+    .error { margin:16px auto 0; max-width:600px; }
+    footer { margin-top:30px; font-size:8px; }
+    @media (max-width:560px) {
+      .shell { width:calc(100% - 28px); }
+      .hero { padding:48px 0 34px; }
+      .metrics { grid-template-columns:1fr 1fr; }
+      .metric { min-height:100px; padding:14px; }
+      .metric-label { font-size:8px; }
+      .history-row { grid-template-columns:.8fr 1.2fr; }
+      .history-row > :last-child { grid-column:1 / -1; }
+      .history-row.head > :last-child { display:none; }
+      footer { flex-direction:column; text-align:center; }
+    }
+
   </style>
 </head>
 <body>
@@ -210,15 +251,10 @@
         <div class="unit"><span class="number" id="seconds">—</span><span class="unit-label">sekundy</span></div>
       </div>
       <div class="patch-banner" id="patchBanner">
-        <strong>WYSZEDŁ NOWY PUBLICZNY PATCH!</strong>
-        <p>Gałąź public otrzymała nowy build. Niech księżyc będzie łaskawy.</p>
-        <button class="button primary" id="replayFireworks">Odpal fajerwerki ponownie</button>
+        <strong>WYKRYTO NOWY PUBLICZNY PATCH</strong>
+        <p>Steam udostępnił nowy build gry. Szczegóły znajdziesz poniżej.</p>
       </div>
-      <button class="audio-control" id="musicToggle" type="button" aria-label="Włącz lub wyłącz muzykę"><span class="audio-led"></span><span id="musicLabel">WŁĄCZ MUZYKĘ</span></button>
-      <div class="quiet-actions">
-        <button class="button" id="testFireworks">✳ Testuj fajerwerki</button>
-        <button class="button" id="refresh">↻ Odśwież status</button>
-      </div>
+      <div class="auto-note" id="autoNote"><span class="audio-led"></span> Muzyka i dane aktualizują się automatycznie</div>
       <div class="error" id="error" role="alert"></div>
     </section>
 
@@ -226,7 +262,7 @@
     <section class="metrics" aria-label="Dane buildu">
       <article class="metric">
         <div class="metric-label">Aktualny build ID</div>
-        <div class="metric-value copyline"><span class="metric-value" id="buildid">Oczekiwanie</span><button class="button copy" id="copyBuild" title="Kopiuj build ID">KOPIUJ</button></div>
+        <div class="metric-value" id="buildid">Oczekiwanie</div>
       </article>
       <article class="metric">
         <div class="metric-label">Poprzedni build ID</div>
@@ -247,15 +283,9 @@
       <div class="empty">Pierwszy odczyt ustawi punkt odniesienia. Nowy patch zostanie zgłoszony dopiero po wykryciu zmiany build ID.</div>
     </section>
 
-    <div class="section-label">Przejdź dalej</div>
-    <nav class="links" aria-label="Linki do Fear and Hunger 2 Termina">
-      <a class="link-card" href="https://store.steampowered.com/app/2171440/Fear_Hunger_2_Termina/" target="_blank" rel="noopener noreferrer">Sklep Steam <span class="arrow">↗</span></a>
-      <a class="link-card" href="https://steamcommunity.com/app/2171440" target="_blank" rel="noopener noreferrer">Społeczność i aktualizacje <span class="arrow">↗</span></a>
-      <a class="link-card" href="https://steamdb.info/app/2171440/depots/" target="_blank" rel="noopener noreferrer">Gałęzie na SteamDB <span class="arrow">↗</span></a>
-      <a class="link-card" href="https://mirohaver.itch.io/fear-hunger-termina" target="_blank" rel="noopener noreferrer">Twórca · itch.io <span class="arrow">↗</span></a>
-    </nav>
+    <div class="source-note">Dane publicznej gałęzi Steam · <a href="https://steamdb.info/app/2171440/depots/" target="_blank" rel="noopener noreferrer">Źródło danych: SteamDB</a> · <a href="https://store.steampowered.com/app/2171440/Fear_Hunger_2_Termina/" target="_blank" rel="noopener noreferrer">Strona gry na Steam</a></div>
 
-    <footer><span>NIEOFICJALNY TRACKER SPOŁECZNOŚCIOWY</span><span>STEAM CHECK CO 15 MIN · STATUS REFRESH CO 5 MIN · EUROPE/WARSAW</span></footer>
+    <footer><span>NIEOFICJALNY TRACKER SPOŁECZNOŚCIOWY</span><span>SPRAWDZANIE CO 15 MIN · CZAS WARSZAWSKI</span></footer>
   </main>
 
   <script>
@@ -343,8 +373,6 @@
       }
 
       async function refresh() {
-        const button = $("refresh");
-        button.disabled = true; button.textContent = "Sprawdzam…";
         $("error").classList.remove("show");
         try {
           const response = await fetch(`./status.json?t=${Date.now()}`, { cache: "no-store" });
@@ -355,54 +383,21 @@
         } catch (error) {
           $("error").textContent = error.message || "Nie udało się pobrać statusu.";
           $("error").classList.add("show");
-        } finally {
-          button.disabled = false; button.textContent = "↻ Odśwież status";
         }
       }
 
-
+      // Autoplay is attempted immediately. If the browser blocks audio, retry silently
+      // after the visitor's first interaction anywhere on the page.
       const music = $("backgroundMusic");
-      const musicToggle = $("musicToggle");
-      const musicLabel = $("musicLabel");
-      function updateMusicButton() {
-        const playing = !music.paused;
-        musicToggle.classList.toggle("playing", playing);
-        musicLabel.textContent = playing ? "MUZYKA GRA · WYŁĄCZ" : "WŁĄCZ MUZYKĘ";
-      }
-      musicToggle.addEventListener("click", async () => {
-        if (music.paused) {
-          try { await music.play(); } catch { musicLabel.textContent = "NIE MOŻNA ODTWORZYĆ"; }
-        } else music.pause();
-        updateMusicButton();
-      });
-      music.addEventListener("play", updateMusicButton);
-      music.addEventListener("pause", updateMusicButton);
-      music.addEventListener("error", () => { musicLabel.textContent = "BRAK PLIKU TERMINA.MP3"; });
-      // Attempt autoplay; browsers may require the visitor's first interaction.
-      music.volume = 0.32;
-      music.play().then(updateMusicButton).catch(() => {
-        updateMusicButton();
-        const startOnFirstInteraction = () => {
-          music.play().then(updateMusicButton).catch(updateMusicButton);
-          document.removeEventListener("pointerdown", startOnFirstInteraction);
-          document.removeEventListener("keydown", startOnFirstInteraction);
+      music.volume = 0.28;
+      music.play().catch(() => {
+        const resumeMusic = () => {
+          music.play().catch(() => {});
+          document.removeEventListener("pointerdown", resumeMusic);
+          document.removeEventListener("keydown", resumeMusic);
         };
-        document.addEventListener("pointerdown", startOnFirstInteraction, { once:true });
-        document.addEventListener("keydown", startOnFirstInteraction, { once:true });
-      });
-
-      $("refresh").addEventListener("click", refresh);
-      $("copyBuild").addEventListener("click", async () => {
-        const value = $("buildid").textContent;
-        if (!value || value === "Brak danych" || value === "Oczekiwanie") return;
-        try {
-          await navigator.clipboard.writeText(value);
-          $("copyBuild").textContent = "SKOPIOWANO";
-          setTimeout(() => $("copyBuild").textContent = "KOPIUJ", 1500);
-        } catch {
-          $("copyBuild").textContent = "BŁĄD";
-          setTimeout(() => $("copyBuild").textContent = "KOPIUJ", 1500);
-        }
+        document.addEventListener("pointerdown", resumeMusic, { once:true });
+        document.addEventListener("keydown", resumeMusic, { once:true });
       });
 
       // Canvas fireworks: lightweight particles, no external dependencies.
@@ -450,9 +445,6 @@
         }, index * 350));
         setTimeout(() => { if (particles.length && !animationFrame) draw(); }, 1100);
       }
-      $("testFireworks").addEventListener("click", launchFireworks);
-      $("replayFireworks").addEventListener("click", launchFireworks);
-
       refresh();
       setInterval(refresh, 5 * 60 * 1000);
       setInterval(updateTimer, 1000);
