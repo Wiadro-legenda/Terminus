@@ -3,6 +3,9 @@ name: Check Fear & Hunger 2 public build
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'status.json'
+      - 'reports/**'
   workflow_dispatch:
   schedule:
     - cron: "*/15 * * * *"
