@@ -190,7 +190,39 @@
     .source-note a { color:#c2aa8d; text-decoration:none; border-bottom:1px solid #c2aa8d55; }
     .source-note a:hover { color:#eee0cf; }
     @media (max-width:560px) { .header-tools { gap:7px; } .header-tools .top-note { display:none; } .language-label { font-size:8px; } }
-\n  </style>
+\n
+    /* Empty Scroll community ritual */
+    .header-tools { gap:12px; }
+    .language-wrap { position:relative; display:flex; align-items:center; gap:9px; padding:5px 7px 5px 12px; border:1px solid #c5a27c44; border-radius:999px; background:linear-gradient(135deg,#211a15ee,#100e0cdd); box-shadow:0 6px 24px #0005,inset 0 1px #ffffff0b; }
+    .language-wrap::before { content:"◉"; color:#c5a27c; font-size:11px; }
+    .language-label { color:#b5a28d; font:9px var(--mono); letter-spacing:.12em; }
+    #languageSelect { appearance:none; border:0; border-radius:999px; padding:8px 27px 8px 11px; color:#f0e5d7; background:#392b21; font:700 10px var(--mono); letter-spacing:.08em; cursor:pointer; box-shadow:inset 0 0 0 1px #c5a27c33; }
+    .language-wrap::after { content:"⌄"; position:absolute; right:17px; top:50%; transform:translateY(-56%); color:#c5a27c; pointer-events:none; font-size:13px; }
+    #languageSelect:focus-visible { outline:2px solid #c5b69a; outline-offset:3px; }
+    .ritual { position:relative; max-width:760px; margin:34px auto 0; padding:clamp(22px,4vw,36px); border:1px solid #c5a27c42; border-radius:18px; background:linear-gradient(145deg,rgba(35,26,21,.94),rgba(12,10,9,.94)); box-shadow:0 20px 70px #0009,inset 0 1px #ffffff0b; overflow:hidden; }
+    .ritual::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.2; background:repeating-linear-gradient(0deg,transparent 0 5px,#c5a27c0b 6px,transparent 7px); }
+    .ritual-inner { position:relative; z-index:1; }
+    .ritual-kicker { color:#bda789; font:10px var(--mono); letter-spacing:.24em; text-transform:uppercase; }
+    .ritual h2 { margin:12px 0 8px; color:#eee2d3; font-size:clamp(22px,4vw,32px); letter-spacing:-.04em; }
+    .ritual-copy { margin:0; color:#b6a696; font-size:12px; line-height:1.7; }
+    .prayer { margin:24px 0 17px; padding:18px 14px; border:1px solid #c5a27c38; border-radius:12px; background:#05050588; color:#e4d3bd; text-align:center; font:clamp(14px,2.7vw,20px)/1.5 var(--mono); letter-spacing:.04em; text-shadow:0 0 22px #c5a27c22; overflow-wrap:anywhere; }
+    .ritual-input { width:100%; min-height:52px; border:1px solid #c5a27c55; border-radius:10px; padding:14px 15px; outline:none; color:#f0e5d7; background:#080706cc; font:13px var(--mono); transition:border-color .2s,box-shadow .2s; }
+    .ritual-input:focus { border-color:#c5a27c; box-shadow:0 0 0 3px #c5a27c18; }
+    .ritual-input::placeholder { color:#796b5e; }
+    .ritual-submit { display:flex; width:100%; justify-content:center; align-items:center; gap:10px; margin-top:11px; min-height:48px; border:1px solid #a94c4388; border-radius:10px; color:#e6c6ad; background:linear-gradient(100deg,#54251f,#291815); font:700 11px var(--mono); letter-spacing:.13em; cursor:pointer; transition:.2s; }
+    .ritual-submit:hover:not(:disabled) { transform:translateY(-1px); border-color:#d58d7e; box-shadow:0 8px 25px #a94c4322; }
+    .ritual-submit:disabled { opacity:.45; cursor:not-allowed; }
+    .ritual-feedback { min-height:20px; margin:12px 0 0; color:#bda789; font-size:11px; line-height:1.5; text-align:center; }
+    .ritual-feedback.success { color:#b7c8a9; }
+    .ritual-feedback.fail { color:#d58d7e; }
+    .ritual-count { display:flex; align-items:center; justify-content:space-between; gap:15px; margin-top:23px; padding-top:19px; border-top:1px solid #c1a68b22; }
+    .ritual-count-label { color:#a99987; font:9px var(--mono); letter-spacing:.14em; text-transform:uppercase; }
+    .ritual-count-value { color:#eee2d3; font:clamp(24px,5vw,36px) var(--mono); letter-spacing:-.06em; font-variant-numeric:tabular-nums; }
+    .ritual-count-note { color:#786b5e; font-size:9px; text-align:right; line-height:1.5; }
+    .ritual-mark { position:absolute; right:24px; top:18px; color:#c5a27c18; font-size:64px; line-height:1; pointer-events:none; }
+    @media(max-width:560px) { .header-tools { gap:7px; } .language-label { display:none; } .language-wrap { padding-left:9px; } .ritual-count { align-items:flex-start; flex-direction:column; } .ritual-count-note { text-align:left; } }
+
+  </style>
 </head>
 <body>
   <div class="stars" aria-hidden="true"></div>
@@ -239,7 +271,7 @@
   <main class="shell">
     <header>
       <div class="brand"><span class="sigil" aria-hidden="true"></span><span>TERMINA<br>PUBLIC BUILD WATCH</span></div>
-      <div class="header-tools"><div class="top-note" data-i18n="topNote">STEAM BRANCH MONITOR</div><label class="language-label" for="languageSelect" data-i18n="language">Język</label><select id="languageSelect" aria-label="Language"><option value="pl">PL</option><option value="en">EN</option><option value="de">DE</option></select></div>
+      <div class="header-tools"><div class="top-note" data-i18n="topNote">STEAM BRANCH MONITOR</div><div class="language-wrap"><label class="language-label" for="languageSelect" data-i18n="language">Język</label><select id="languageSelect" aria-label="Language"><option value="pl">🇵🇱 Polski</option><option value="en">🇬🇧 English</option><option value="de">🇩🇪 Deutsch</option></select></div></div>
     </header>
 
     <div class="statusbar" id="statusbar" role="status" aria-live="polite">
@@ -265,6 +297,26 @@
       </div>
       <div class="auto-note" id="autoNote"><span class="audio-led"></span> <span data-i18n="autoNote">Muzyka i dane aktualizują się automatycznie</span></div>
       <div class="error" id="error" role="alert"></div>
+    </section>
+
+
+    <section class="ritual" aria-labelledby="ritualTitle">
+      <div class="ritual-mark" aria-hidden="true">☽</div>
+      <div class="ritual-inner">
+        <div class="ritual-kicker" data-i18n="ritualKicker">THE EMPTY SCROLL RITUAL</div>
+        <h2 id="ritualTitle" data-i18n="ritualTitle">Pray for an update.</h2>
+        <p class="ritual-copy" data-i18n="ritualCopy">Przepisz modlitwę dokładnie tak, jak widzisz poniżej. Wielkość liter ma znaczenie.</p>
+        <div class="prayer" id="prayerText">EMPTY SCROLL O LORD GIVE UPDATE</div>
+        <form id="ritualForm" autocomplete="off">
+          <input class="ritual-input" id="prayerInput" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Type the prayer exactly..." aria-label="Write the prayer">
+          <button class="ritual-submit" id="prayerSubmit" type="submit"><span data-i18n="ritualButton">OFFER YOUR PRAYER</span><span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="ritual-feedback" id="ritualFeedback" aria-live="polite" data-i18n="ritualInitial">The gods are listening. Probably.</p>
+        <div class="ritual-count">
+          <div><div class="ritual-count-label" data-i18n="ritualCountLabel">PRAYERS SENT BY THE COMMUNITY</div><div class="ritual-count-value" id="ritualCount">…</div></div>
+          <div class="ritual-count-note" data-i18n="ritualCountNote">Wspólny licznik wszystkich poprawnych modlitw<br>na tej stronie.</div>
+        </div>
+      </div>
     </section>
 
     <div class="source-note"><span data-i18n="sourceIntro">Dane publicznej gałęzi Steam</span> · <a href="https://steamdb.info/app/2171440/depots/" target="_blank" rel="noopener noreferrer" data-i18n="sourceSteamdb">Źródło danych: SteamDB</a> · <a href="https://store.steampowered.com/app/2171440/Fear_Hunger_2_Termina/" target="_blank" rel="noopener noreferrer" data-i18n="sourceGame">Strona gry na Steam</a></div>
@@ -333,7 +385,12 @@
           autoNote:"Muzyka i dane aktualizują się automatycznie", sourceIntro:"Przydatne odnośniki",
           sourceSteamdb:"Dane na SteamDB", sourceGame:"Fear & Hunger 2: Termina na Steam",
           footerLeft:"NIEOFICJALNY TRACKER SPOŁECZNOŚCIOWY", footerRight:"SPRAWDZANIE CO 15 MIN · CZAS WARSZAWSKI",
-          newStatus:"Wykryto nową aktualizację publiczną!", error:"Nie udało się pobrać aktualnego statusu. Spróbuj ponownie później."
+          newStatus:"Wykryto nową aktualizację publiczną!", error:"Nie udało się pobrać aktualnego statusu. Spróbuj ponownie później.",
+          ritualKicker:"RYTUAŁ PUSTEGO ZWOJU", ritualTitle:"Módl się o aktualizację.", ritualCopy:"Przepisz modlitwę dokładnie tak, jak widzisz poniżej. Wielkość liter ma znaczenie.",
+          ritualButton:"ZŁÓŻ MODLITWĘ", ritualInitial:"Bogowie słuchają. Chyba.", ritualCountLabel:"MODLITWY WYSŁANE PRZEZ SPOŁECZNOŚĆ",
+          ritualCountNote:"Wspólny licznik wszystkich poprawnych modlitw na tej stronie.", ritualPlaceholder:"Wpisz modlitwę dokładnie...",
+          ritualWrong:"Niepoprawna modlitwa. Wielkość liter i każda spacja muszą się zgadzać.", ritualSent:"Modlitwa dotarła do pustki. Oby odpowiedziała.",
+          ritualAlready:"Twoja modlitwa została już zapisana na tym urządzeniu.", ritualError:"Nie udało się wysłać modlitwy. Spróbuj ponownie."
         },
         en: {
           topNote:"STEAM BRANCH MONITOR", language:"Language", headlineTop:"THE WAITING", headlineBottom:"NEVER ENDS.", watching:"Monitoring the public Steam branch",
@@ -343,7 +400,12 @@
           autoNote:"Music and data update automatically", sourceIntro:"Useful links",
           sourceSteamdb:"SteamDB data", sourceGame:"Fear & Hunger 2: Termina on Steam",
           footerLeft:"UNOFFICIAL COMMUNITY TRACKER", footerRight:"CHECKED EVERY 15 MIN · WARSAW TIME",
-          newStatus:"A new public update has been detected!", error:"Could not load the latest status. Please try again later."
+          newStatus:"A new public update has been detected!", error:"Could not load the latest status. Please try again later.",
+          ritualKicker:"THE EMPTY SCROLL RITUAL", ritualTitle:"Pray for an update.", ritualCopy:"Copy the prayer exactly as shown below. Capitalization matters.",
+          ritualButton:"OFFER YOUR PRAYER", ritualInitial:"The gods are listening. Probably.", ritualCountLabel:"PRAYERS SENT BY THE COMMUNITY",
+          ritualCountNote:"A shared counter of all valid prayers on this page.", ritualPlaceholder:"Type the prayer exactly...",
+          ritualWrong:"Incorrect prayer. Every capital letter and space must match.", ritualSent:"Your prayer has entered the void. May it answer.",
+          ritualAlready:"Your prayer has already been recorded on this device.", ritualError:"Could not send your prayer. Please try again."
         },
         de: {
           topNote:"STEAM-ZWEIG-MONITOR", language:"Sprache", headlineTop:"DAS WARTEN", headlineBottom:"HÖRT NIEMALS AUF.", watching:"Öffentlicher Steam-Zweig wird überwacht",
@@ -353,7 +415,12 @@
           autoNote:"Musik und Daten werden automatisch aktualisiert", sourceIntro:"Nützliche Links",
           sourceSteamdb:"Daten auf SteamDB", sourceGame:"Fear & Hunger 2: Termina auf Steam",
           footerLeft:"INOFFIZIELLER COMMUNITY-TRACKER", footerRight:"PRÜFUNG ALLE 15 MIN · WARSCHAUER ZEIT",
-          newStatus:"Ein neues öffentliches Update wurde erkannt!", error:"Der aktuelle Status konnte nicht geladen werden. Bitte später erneut versuchen."
+          newStatus:"Ein neues öffentliches Update wurde erkannt!", error:"Der aktuelle Status konnte nicht geladen werden. Bitte später erneut versuchen.",
+          ritualKicker:"DAS RITUAL DER LEEREN SCHRIFTROLLE", ritualTitle:"Bete um ein Update.", ritualCopy:"Schreibe das Gebet genau wie unten angezeigt ab. Groß- und Kleinschreibung ist wichtig.",
+          ritualButton:"GEBET DARBRINGEN", ritualInitial:"Die Götter hören zu. Vermutlich.", ritualCountLabel:"GEBETE DER COMMUNITY",
+          ritualCountNote:"Ein gemeinsamer Zähler aller gültigen Gebete auf dieser Seite.", ritualPlaceholder:"Gebet exakt eingeben...",
+          ritualWrong:"Falsches Gebet. Großschreibung und Leerzeichen müssen exakt stimmen.", ritualSent:"Dein Gebet ist in der Leere angekommen. Hoffentlich antwortet sie.",
+          ritualAlready:"Dein Gebet wurde auf diesem Gerät bereits gezählt.", ritualError:"Gebet konnte nicht gesendet werden. Bitte erneut versuchen."
         }
       };
       function applyLanguage(language) {
@@ -369,6 +436,7 @@
           if (translations[currentLanguage][key]) node.textContent = translations[currentLanguage][key];
         });
         $("statusText").textContent = latestPatch ? translations[currentLanguage].newStatus : translations[currentLanguage].watching;
+        $("prayerInput").placeholder = translations[currentLanguage].ritualPlaceholder;
         updateTimer();
       }
       $("languageSelect").addEventListener("change", event => {
@@ -480,6 +548,60 @@
         }, index * 350));
         setTimeout(() => { if (particles.length && !animationFrame) draw(); }, 1100);
       }
+
+      // Shared community counter. The third-party service stores the total globally.
+      const ritualEndpoint = "https://counterapi.com/api/wiadro-legenda.github.io/empty-scroll/empty-scroll-prayer";
+      const ritualStorageKey = "termina-empty-scroll-prayer-sent";
+      async function loadRitualCount() {
+        try {
+          const response = await fetch(ritualEndpoint + "?readOnly=true", { cache:"no-store" });
+          if (!response.ok) throw new Error("Counter unavailable");
+          const data = await response.json();
+          if (typeof data.value !== "number") throw new Error("Invalid counter response");
+          $("ritualCount").textContent = new Intl.NumberFormat(({pl:"pl-PL",en:"en-GB",de:"de-DE"})[currentLanguage]).format(data.value);
+        } catch {
+          $("ritualCount").textContent = "—";
+        }
+      }
+      $("ritualForm").addEventListener("submit", async event => {
+        event.preventDefault();
+        const feedback = $("ritualFeedback");
+        const input = $("prayerInput");
+        const button = $("prayerSubmit");
+        feedback.className = "ritual-feedback";
+        if (input.value !== "EMPTY SCROLL O LORD GIVE UPDATE") {
+          feedback.textContent = translations[currentLanguage].ritualWrong;
+          feedback.classList.add("fail");
+          return;
+        }
+        try {
+          if (localStorage.getItem(ritualStorageKey) === "1") {
+            feedback.textContent = translations[currentLanguage].ritualAlready;
+            feedback.classList.add("fail");
+            return;
+          }
+        } catch {}
+        button.disabled = true;
+        try {
+          const response = await fetch(ritualEndpoint, { cache:"no-store" });
+          if (!response.ok) throw new Error("Counter request failed");
+          const data = await response.json();
+          if (typeof data.value !== "number") throw new Error("Invalid counter response");
+          try { localStorage.setItem(ritualStorageKey, "1"); } catch {}
+          input.value = "";
+          feedback.textContent = translations[currentLanguage].ritualSent;
+          feedback.classList.add("success");
+          $("ritualCount").textContent = new Intl.NumberFormat(({pl:"pl-PL",en:"en-GB",de:"de-DE"})[currentLanguage]).format(data.value);
+        } catch {
+          feedback.textContent = translations[currentLanguage].ritualError;
+          feedback.classList.add("fail");
+        } finally {
+          button.disabled = false;
+        }
+      });
+      loadRitualCount();
+      setInterval(loadRitualCount, 60000);
+
       refresh();
       setInterval(refresh, 5 * 60 * 1000);
       setInterval(updateTimer, 1000);
