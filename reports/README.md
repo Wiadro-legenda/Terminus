@@ -6,16 +6,17 @@ Czytelny dziennik automatycznych kontroli publicznej wersji gry na Steam. Kontro
 
  **Wynik: OK**
 
-**Kiedy:** 2 sty 2027, 15:44:29 (czas polski)
+**Kiedy:** 2 sty 2027, 20:42:08 (czas polski)
 **Aktualny build:** 10443051
 **Wykryto nową wersję:** Nie
 **Data wydania buildu:** 31 sty 2023, 13:32:32
-**Log tej kontroli:** [otwórz przebieg GitHub Actions](https://github.com/Wiadro-legenda/Terminus/actions/runs/53312463089)
+**Log tej kontroli:** [otwórz przebieg GitHub Actions](https://github.com/Wiadro-legenda/Terminus/actions/runs/53348149085)
 
 ## Historia kontroli
 
 | Data i godzina (PL) | Wynik | Build | Nowy build? | Wydanie buildu |
 |---|---|---:|---|---|
+|2 sty 2027, 20:42:08|OK|10443051|Nie|31 sty 2023, 13:32:32|
 |2 sty 2027, 15:44:29|OK|10443051|Nie|31 sty 2023, 13:32:32|
 |2 sty 2027, 08:26:54|OK|10443051|Nie|31 sty 2023, 13:32:32|
 |2 sty 2027, 01:52:17|OK|10443051|Nie|31 sty 2023, 13:32:32|
@@ -33,4 +34,4 @@ Czytelny dziennik automatycznych kontroli publicznej wersji gry na Steam. Kontro
 |1 sty 2027, 21:11:19|OK|10443051|Nie|31 sty 2023, 13:32:32|
 |1 sty 2027, 21:11:07|OK|10443051|Nie|31 sty 2023, 13:32:32|
 
-Pokazano 13 ostatnich kontroli. Pełne surowe archiwum: [checks.jsonl](./checks.jsonl).
+Pokazano 14 ostatnich kontroli. Pełne surowe archiwum: [checks.jsonl](./checks.jsonl).
